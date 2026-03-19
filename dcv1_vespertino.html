@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCV I 2026.1 — 1º Multimídia Vespertino</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;font-size:13px;color:#1a1a1a;background:#f5f5f3;padding:0.75rem}
+.card{background:#fff;border-radius:12px;border:0.5px solid #ddd;overflow:hidden;max-width:900px;margin:0 auto}
+.header{padding:1rem 1rem 0.75rem;border-bottom:3px solid #2d5a8e}
+.disc{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#2d5a8e;margin-bottom:4px}
+.title{font-size:clamp(13px,3vw,15px);font-weight:500;line-height:1.3;margin-bottom:3px}
+.sub{font-size:clamp(10px,2.5vw,11px);color:#666;line-height:1.5}
+.ementa-note{margin:0.75rem 1rem 0;padding:10px 14px;background:#e8f0fa;border-radius:10px;border:0.5px solid #b8cfe8;font-size:11px;color:#2d5a8e;line-height:1.7}
+.ementa-note strong{font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;padding:0.75rem 1rem}
+.stat{background:#f5f5f3;border-radius:8px;padding:6px 10px;font-size:10px;color:#666;line-height:1.3}
+.stat b{display:block;font-size:14px;font-weight:500;color:#1a1a1a}
+.cycle-note{margin:0 1rem 0.6rem;padding:9px 14px;background:#f0f6ff;border-radius:10px;border:0.5px solid #c8dff5;font-size:11px;color:#185fa5;line-height:1.6}
+.legend{display:flex;gap:8px;padding:0 1rem 0.5rem;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:4px;font-size:10px;color:#666}
+.dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.filter-row{display:flex;gap:8px;padding:0 1rem 0.5rem;align-items:center;flex-wrap:wrap}
+.filter-row span{font-size:11px;color:#666}
+select{font-size:11px;padding:4px 8px;border-radius:8px;border:0.5px solid #ccc;background:#fff;color:#1a1a1a}
+.tbl-wrap{overflow-x:auto;padding:0 1rem 1rem}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:500;color:#666;text-align:left;padding:6px 8px;border-bottom:0.5px solid #ccc;white-space:nowrap}
+td{font-size:12px;padding:7px 8px;border-bottom:0.5px solid #eee;vertical-align:top;line-height:1.45}
+tr.data-row:hover td{background:#fafafa}
+.tipo{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:8px;white-space:nowrap}
+.tipo-t{background:#e8f0fa;color:#2d5a8e}
+.tipo-fl{background:#faeeda;color:#854f0b}
+.tipo-apres{background:#eaf3de;color:#3b6d11}
+.tipo-orient{background:#f1efe8;color:#5f5e5a}
+.tipo-rev{background:#eeedfe;color:#3c3489}
+.av{font-size:10px;display:inline-block;padding:3px 7px;border-radius:8px;font-weight:500}
+.av-fl{background:#faeeda;color:#854f0b}
+.av-apres{background:#eaf3de;color:#3b6d11}
+.badge{font-size:9px;display:inline-block;padding:1px 5px;border-radius:6px;font-weight:500;vertical-align:middle;white-space:nowrap;margin-left:3px}
+.b-e1{background:#e8f0fa;color:#2d5a8e}.b-e2{background:#eaf3de;color:#3b6d11}
+.b-sab{background:#faeeda;color:#854f0b}.b-ferio{background:#fcebeb;color:#a32d2d}
+.aula-ref{font-size:10px;color:#bbb;display:block;margin-top:2px}
+.etapa-row td{font-size:10px;font-weight:500;text-align:center;padding:5px;color:#2d5a8e;background:#e8f0fa;border-bottom:0.5px solid #b8cfe8;letter-spacing:.4px}
+.ferio-row td{font-size:11px;padding:4px 8px;color:#999;background:#fff8f8;border-bottom:0.5px solid #f5d0d0}
+@media(max-width:580px){
+  body{padding:0.4rem}
+  .ementa-note,.cycle-note{margin-left:0.5rem;margin-right:0.5rem}
+  .tbl-wrap{padding:0 0.5rem 0.75rem}
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr.data-row{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;margin-bottom:8px;padding:9px 12px}
+  td{padding:0;border:none}
+  .etapa-row td{border-radius:6px;margin-bottom:6px}
+  .ferio-row td{font-size:11px;padding:4px 8px;background:#fff8f8;border-radius:6px;margin-bottom:6px;border:0.5px solid #f5d0d0}
+}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="header">
+  <div class="disc">Design e Comunicação Visual I · TIN.1247 · 30h / 40 Aulas · 2026.1</div>
+  <div class="title">1º Multimídia Vespertino — 1_Mult_V</div>
+  <div class="sub">39 alunos &middot; Diário SUAP 155215 &middot; Sextas-feiras · 14h50–16h20 &middot; Prof.ª Ivana Lima &middot; IFRN Campus Natal Centro Histórico</div>
+</div>
+<div class="ementa-note">
+  <strong>Conteúdos programáticos:</strong> Alfabetização visual · Elementos da sintaxe visual (ponto, linha, plano) · Composições com diagonais · Percepção da forma e Gestalt · As artes visuais e o design · Edição de imagens vetoriais com software específico · Projeto integrador de composição
+</div>
+<div class="stats" id="statsBox"></div>
+<div class="cycle-note">
+  <strong>Ciclo bissemanal:</strong> Semana A &mdash; Teoria (aula expositiva + material distribuído) &rarr; Semana B &mdash; Avaliação (Ficha de Leitura com 1 semana de estudo). Nos sábados letivos, o encontro substitui a aula do feriado da semana.
+</div>
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#2d5a8e"></div> Teoria (Semana A)</div>
+  <div class="leg"><div class="dot" style="background:#ba7517"></div> Ficha de Leitura (Semana B)</div>
+  <div class="leg"><div class="dot" style="background:#3b6d11"></div> Apresentação</div>
+  <div class="leg"><div class="dot" style="background:#fac775"></div> Sábado letivo</div>
+</div>
+<div class="filter-row">
+  <span>Filtrar:</span>
+  <select onchange="filterEtapa(this.value)">
+    <option value="">Todas as etapas</option>
+    <option value="1">Etapa 1</option>
+    <option value="2">Etapa 2</option>
+  </select>
+</div>
+<div class="tbl-wrap">
+<table><thead><tr><th>Aulas</th><th>Data</th><th>Tipo</th><th>Conteúdo / Atividade</th><th>Avaliação</th></tr></thead>
+<tbody id="tbody"></tbody></table>
+</div>
+</div>
+<script>
+const DATA=[
+  {sep:'ETAPA 1 — 12/03 a 18/05/2026'},
+  {a:'A01–02',d:'13/03 Sex',type:'T',e:1,content:'<b>Teoria 1 — Apresentação da disciplina</b> · O que é Design? · O que é Comunicação Visual? · Ementa, regras e contrato didático · Dinâmica de avaliação'},
+  {a:'A03–04',d:'20/03 Sex',type:'FL',e:1,content:'<b>FL 1 — Linguagem visual</b> · Leitura de imagens: denotação e conotação · Elementos primários da linguagem visual',av:'av-fl',avt:'FL 1 — 50pts'},
+  {a:'A05–06',d:'27/03 Sex',type:'T',e:1,content:'<b>Teoria 2 — Alfabetização visual</b> · Ponto: qualidades expressivas e exercícios · Como o ponto constrói imagem e sentido'},
+  {ferio:true,info:'03/04 (Sex) — Sexta-feira Santa · sem aula'},
+  {a:'A07–08',d:'Sáb ★',type:'FL',e:1,sab:true,content:'<b>FL 2 — Alfabetização visual e Ponto</b> · 10 questões objetivas · Sábado letivo: reposição de 03/04 (Sexta-feira Santa)',av:'av-fl',avt:'FL 2 — 50pts'},
+  {a:'A09–10',d:'10/04 Sex',type:'T',e:1,content:'<b>Teoria 3 — Sintaxe visual: linha</b> · Direção, movimento e expressão · Como a linha organiza o espaço visual'},
+  {a:'A11–12',d:'17/04 Sex',type:'FL',e:1,content:'<b>FL 3 — Sintaxe visual: linha</b> · 10 questões objetivas',av:'av-fl',avt:'FL 3 — 50pts'},
+  {a:'A13–14',d:'Sáb ★',type:'T',e:1,sab:true,content:'<b>Teoria 4 — Sintaxe visual: plano e forma</b> · Relações figura-fundo · O plano como elemento da composição visual · Sábado letivo: reposição de 01/05 (Dia do Trabalho)'},
+  {a:'A15–16',d:'08/05 Sex',type:'FL',e:1,content:'<b>FL 4 — Plano, forma e figura-fundo</b> · 10 questões objetivas',av:'av-fl',avt:'FL 4 — 50pts'},
+  {a:'A17–18',d:'15/05 Sex',type:'T',e:1,content:'<b>Teoria 5 — Composição visual</b> · Equilíbrio, peso e tensão visual · Como organizar elementos em uma composição eficaz'},
+  {sep:'ETAPA 2 — 19/05 a 20/07/2026'},
+  {a:'A19–20',d:'22/05 Sex',type:'FL',e:2,content:'<b>FL 5 — Composição visual</b> · 10 questões objetivas',av:'av-fl',avt:'FL 5 — 50pts'},
+  {a:'A21–22',d:'29/05 Sex',type:'T',e:2,content:'<b>Teoria 6 — Diagonais sinistra e barroca</b> · Análise de composições clássicas · Diagonais no design editorial e na publicidade'},
+  {a:'A23–24',d:'Sáb ★',type:'FL',e:2,sab:true,content:'<b>FL 6 — Diagonais</b> · 10 questões objetivas · Sábado letivo: reposição de 05/06 (ponto facultativo)',av:'av-fl',avt:'FL 6 — 50pts'},
+  {ferio:true,info:'05/06 (Sex) — Ponto facultativo · sem aula'},
+  {a:'A25–26',d:'12/06 Sex',type:'T',e:2,content:'<b>Teoria 7 — Gestalt: parte 1</b> · Proximidade, semelhança e continuidade · Aplicação das leis à leitura de peças gráficas'},
+  {a:'A27–28',d:'19/06 Sex',type:'FL',e:2,content:'<b>FL 7 — Gestalt parte 1</b> · 10 questões objetivas',av:'av-fl',avt:'FL 7 — 50pts'},
+  {a:'A29–30',d:'26/06 Sex',type:'T',e:2,content:'<b>Teoria 8 — Gestalt: parte 2</b> · Fechamento, pregnância e figura-fundo · Gestalt aplicada ao design gráfico contemporâneo'},
+  {a:'A31–32',d:'03/07 Sex',type:'FL',e:2,content:'<b>FL 8 — Gestalt parte 2</b> · 10 questões objetivas',av:'av-fl',avt:'FL 8 — 50pts'},
+  {a:'A33–34',d:'10/07 Sex',type:'T',e:2,content:'<b>Teoria 9 — Artes visuais e design · Bauhaus · Design brasileiro</b> · Panorama histórico · Análise de cartazes históricos nacionais e internacionais'},
+  {a:'A35–36',d:'17/07 Sex',type:'FL',e:2,content:'<b>FL 9 — Artes visuais, Bauhaus e Design brasileiro</b> · 10 questões objetivas',av:'av-fl',avt:'FL 9 — 50pts'},
+  {a:'A37–38',d:'21/07 Ter',type:'apres',e:2,content:'<b>Apresentação dos projetos — Painel/Plenária</b> · Apresentação das composições com elementos estudados ao longo do semestre · <em>Atenção: encontro na Terça-feira (início das Provas Finais 2026.1)</em>',av:'av-apres',avt:'Apresentação — 50pts'},
+  {a:'A39–40',d:'a definir',type:'rev',e:2,content:'<b>Revisão, autoavaliação e encerramento</b> · Devolutiva coletiva · Perspectivas para 2026.2'},
+];
+let etapaF='';
+function render(){
+  const tb=document.getElementById('tbody');
+  tb.innerHTML='';
+  const mob=window.innerWidth<=580;
+  DATA.forEach(r=>{
+    if(r.sep){
+      if(etapaF)return;
+      const tr=document.createElement('tr');tr.className='etapa-row';
+      tr.innerHTML='<td colspan="5">'+r.sep+'</td>';tb.appendChild(tr);return;
+    }
+    if(r.ferio){
+      const tr=document.createElement('tr');tr.className='ferio-row';
+      tr.innerHTML='<td colspan="5"><span class="badge b-ferio">Sem aula</span> '+r.info+'</td>';
+      tb.appendChild(tr);return;
+    }
+    if(etapaF&&r.e!=parseInt(etapaF))return;
+    const tMap={T:'Teoria',FL:'Ficha',apres:'Apresentação',orient:'Orientação',rev:'Revisão'};
+    const cMap={T:'tipo-t',FL:'tipo-fl',apres:'tipo-apres',orient:'tipo-orient',rev:'tipo-rev'};
+    const tLab=tMap[r.type]||r.type;
+    const tCls=cMap[r.type]||'tipo-t';
+    const sabBadge=r.sab?'<span class="badge b-sab">Sáb. letivo</span>':'';
+    const eBadge='<span class="badge '+(r.e===1?'b-e1':'b-e2')+'">E'+r.e+'</span>';
+    const avHTML=r.av?'<span class="av '+r.av+'">'+r.avt+'</span>':'<span style="color:#ccc;font-size:11px">—</span>';
+    const tr=document.createElement('tr');tr.className='data-row';
+    if(mob){
+      tr.innerHTML='<td>'+
+        '<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap">'+
+          '<span class="tipo '+tCls+'">'+tLab+'</span>'+
+          '<span style="font-weight:500;font-size:11px">'+r.d+'</span>'+sabBadge+eBadge+
+        '</div>'+
+        '<div style="font-size:10px;color:#bbb;margin-bottom:4px">'+r.a+'</div>'+
+        '<div style="font-size:12px;line-height:1.5;margin-bottom:5px">'+r.content+'</div>'+
+        avHTML+'</td>';
+    }else{
+      tr.innerHTML=
+        '<td><span class="tipo '+tCls+'">'+tLab+'</span><span class="aula-ref">'+r.a+'</span></td>'+
+        '<td style="font-weight:500;white-space:nowrap">'+r.d+sabBadge+'</td>'+
+        '<td>'+eBadge+'</td>'+
+        '<td>'+r.content+'</td>'+
+        '<td>'+avHTML+'</td>';
+    }
+    tb.appendChild(tr);
+  });
+  updateStats();
+}
+function updateStats(){
+  const rows=DATA.filter(r=>r.a);
+  document.getElementById('statsBox').innerHTML=
+    '<div class="stat"><b>'+rows.length+'</b>encontros</div>'+
+    '<div class="stat"><b>'+(rows.length*2)+'</b>aulas</div>'+
+    '<div class="stat"><b>'+rows.filter(r=>r.type==='T').length+'</b>Teorias</div>'+
+    '<div class="stat"><b>'+rows.filter(r=>r.type==='FL').length+'</b>Fichas de Leitura</div>'+
+    '<div class="stat"><b>'+rows.filter(r=>r.sab).length+'</b>Sáb. letivos</div>'+
+    '<div class="stat"><b>1</b>Apresentação</div>';
+}
+function filterEtapa(v){etapaF=v;render()}
+window.addEventListener('resize',()=>render());
+render();
+</script>
+</body>
+</html>

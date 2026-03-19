@@ -1,0 +1,2115 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Prof.ª Ivana Lima · Design Gráfico & Multimídia · IFRN-NCH</title>
+    <meta name="description" content="Site acadêmico da Prof.ª Ivana dos Santos — disciplinas de Design Gráfico e Multimídia no IFRN Campus Natal Centro Histórico. Calendário, materiais, regras e contato.">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/template/logo/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Libs CSS -->
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/vendors/aos.css">
+    <!-- Main Template CSS -->
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <style>
+        /* ===== VARIÁVEIS ===== */
+        :root {
+            --laranja:        #D94F00;
+            --verde:          #0e0e0f;
+            --verde-esc:      #1a1b1c;
+            --fonte-principal: 'Geist', sans-serif;
+            --cinza-cl:       var(--tc-neutral-100);
+            --cinza-md:       var(--tc-neutral-200);
+            --texto:          var(--tc-neutral-900);
+            --texto-sec:      var(--tc-neutral-500);
+        }
+
+        /* ===== RESET / BASE ===== */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--fonte-principal); color: var(--texto); background: #fff; }
+
+        /* ===== DISCIPLINAS — CARDS ===== */
+        .disciplinas-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+        @media(max-width:700px){ .disciplinas-grid { grid-template-columns:1fr; } }
+        .disc-card { border:1px solid var(--tc-neutral-200); border-radius:12px; overflow:hidden; transition:box-shadow .2s; background:#fff; }
+        .disc-card:hover { box-shadow:var(--tc-shadow-1); }
+        .disc-card-header { padding:20px 24px; border-bottom:1px solid var(--tc-neutral-200); }
+        .disc-card-header h3 { font-size:16px; font-weight:700; color:var(--tc-neutral-900); margin:0 0 4px; }
+        .disc-card-header .ch { font-size:12px; color:var(--tc-neutral-500); }
+        .disc-card-body { padding:24px; }
+        .disc-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+        .disc-meta span { background:var(--tc-neutral-100); padding:4px 12px; border-radius:20px; font-size:12px; color:var(--tc-neutral-600); }
+        .disc-card-body p { font-size:14px; color:var(--tc-neutral-500); line-height:1.6; margin:0 0 20px; }
+        .disc-links { display:flex; gap:10px; flex-wrap:wrap; }
+        .disc-turmas { display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+        .disc-turma { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--tc-neutral-500); }
+        .disc-turma-badge { color:#fff; font-size:10px; font-weight:700; padding:2px 8px; border-radius:4px; flex-shrink:0; letter-spacing:.05em; }
+        /* ===== AULAS PREVISTAS CARD ===== */
+        .disc-aulas-card { background:#fff; border:1px solid var(--tc-neutral-100); border-radius:28px; box-shadow:0 4px 20px rgba(0,0,0,.07); padding:26px 26px 22px; margin-top:20px; }
+        .disc-aulas-label { font-size:10px; font-weight:700; letter-spacing:.14em; color:var(--tc-neutral-400); text-transform:uppercase; margin-bottom:12px; }
+        .disc-aulas-total { display:flex; align-items:baseline; gap:8px; margin-bottom:22px; }
+        .disc-aulas-total strong { font-size:52px; font-weight:900; line-height:1; color:var(--tc-neutral-900); }
+        .disc-aulas-total span { font-size:16px; font-weight:400; color:var(--tc-neutral-400); }
+        .disc-aulas-boxes { display:flex; gap:12px; }
+        .disc-aulas-box { flex:1; border-radius:16px; padding:14px 10px 12px; min-height:80px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; position:relative; overflow:hidden; }
+        .disc-aulas-box::before { content:''; position:absolute; inset:0;
+            background: repeating-linear-gradient(45deg,rgba(0,0,0,.11) 0,rgba(0,0,0,.11) 1.5px,transparent 0,transparent 50%),
+                        repeating-linear-gradient(-45deg,rgba(0,0,0,.11) 0,rgba(0,0,0,.11) 1.5px,transparent 0,transparent 50%);
+            background-size:12px 12px; }
+        .disc-aulas-box-lbl { font-size:11px; font-weight:600; color:rgba(0,0,0,.45); position:relative; z-index:1; }
+        .disc-aulas-box-num { font-size:30px; font-weight:900; color:#fff; line-height:1; position:relative; z-index:1; text-shadow:0 1px 4px rgba(0,0,0,.18); }
+        .disc-aulas-box.cumpridas { background:#FACC15; }
+        .disc-aulas-box.a-realizar { background:#4ADE80; }
+
+        #ag-detail { display:none; background:#fff; border:1px solid var(--tc-neutral-200); border-radius:10px; padding:16px 20px; margin-top:16px; font-size:13px; }
+        #ag-detail.open { display:block; }
+        #ag-detail .ag-det-date { font-weight:700; color:var(--laranja); margin-bottom:10px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+        #ag-detail .ag-det-row { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--tc-neutral-100); }
+        #ag-detail .ag-det-row:last-child { border-bottom:none; }
+        #ag-detail .ag-det-pill { flex-shrink:0; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#fff; }
+        #ag-detail .ag-det-text { color:var(--tc-neutral-900); line-height:1.5; }
+        #ag-detail .ag-det-text strong { display:block; font-size:11px; color:var(--tc-neutral-500); font-weight:400; margin-bottom:2px; }
+        .como-card { background:#fff; border:1px solid var(--tc-neutral-200); border-radius:12px; padding:24px; }
+        .como-card h4 { font-size:15px; font-weight:700; margin:0 0 8px; color:var(--tc-neutral-900); }
+        .como-card p  { font-size:14px; color:var(--tc-neutral-500); margin:0; line-height:1.6; }
+
+        /* ===== COMUNICADOS ===== */
+        #comunicados { display: none; }
+        #comunicados.tem-items { display: block; }
+        .com-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .com-card {
+            background: #fff;
+            border: 1px solid var(--tc-neutral-200);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+        }
+        .com-tipo {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+        .com-tipo.boas-vindas { background: #FEF3C7; color: #92400E; }
+        .com-tipo.aviso       { background: #FEE2E2; color: #991B1B; }
+        .com-tipo.classroom   { background: #DBEAFE; color: #1E40AF; }
+        .com-tipo.video       { background: #F3E8FF; color: #6B21A8; }
+        .com-tipo.tutorial    { background: #D1FAE5; color: #065F46; }
+        .com-card h3 { font-size: 16px; font-weight: 700; color: var(--tc-neutral-900); margin: 0; line-height: 1.3; }
+        .com-card p  { font-size: 14px; color: var(--tc-neutral-500); margin: 0; line-height: 1.6; }
+        .com-codigo {
+            background: var(--tc-neutral-100);
+            border-radius: 8px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .com-codigo-label { font-size: 11px; font-weight: 600; color: var(--tc-neutral-500); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+        .com-codigo-valor { font-family: monospace; font-size: 18px; font-weight: 700; color: var(--tc-neutral-900); letter-spacing: .08em; }
+        .com-copiar {
+            padding: 6px 14px;
+            background: var(--tc-neutral-900);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .2s;
+        }
+        .com-copiar:hover { background: var(--laranja); }
+        .com-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+
+        /* ===== HERO CAROUSEL v2 ===== */
+        .hero2-section { background:#fff; padding:16px 0 0; }
+        .hero2-outer { max-width:1180px; margin:0 auto; padding:0 14px; display:flex; align-items:center; gap:10px; }
+        .hero2-arr { width:40px; height:40px; flex-shrink:0; background:#fff; border:1px solid #E5E7EB; border-radius:50%; cursor:pointer; font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center; color:#374151; transition:.15s; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+        .hero2-arr:hover { background:#F9FAFB; }
+        .hero2-swiper { flex:1; border-radius:14px; overflow:hidden; position:relative; }
+        .hero2-slide { height:469px; background-size:cover; background-position:center; position:relative; display:flex; align-items:flex-end; }
+        .hero2-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.74) 0%, rgba(0,0,0,.18) 55%, transparent 100%); }
+        .hero2-content { position:relative; z-index:2; padding:28px 36px; }
+        .hero2-badge { display:inline-block; background:#2563EB; color:#fff; font-size:12px; font-weight:700; padding:6px 16px; border-radius:20px; margin-bottom:12px; }
+        .hero2-content h1 { font-size:clamp(20px,2.8vw,32px); font-weight:800; color:#fff; line-height:1.2; margin:0 0 10px; max-width:640px; }
+        .hero2-content p { font-size:14px; color:rgba(255,255,255,.85); line-height:1.6; margin:0; max-width:600px; }
+        .hero2-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 20px; background:#fff; color:var(--tc-neutral-900); border-radius:24px; font-size:13px; font-weight:600; text-decoration:none; transition:background .2s,transform .2s; margin-top:4px; width:fit-content; }
+        .hero2-btn:hover { background:#F1F5F9; transform:translateX(4px); color:var(--tc-neutral-900); }
+        .hero2-btn svg { flex-shrink:0; transition:transform .2s; }
+        .hero2-btn:hover svg { transform:translateX(3px); }
+        .hero2-pagination.swiper-pagination { position:absolute; bottom:28px; left:36px; width:auto !important; text-align:left; display:flex; gap:6px; align-items:center; }
+        .hero2-pagination .swiper-pagination-bullet { background:rgba(255,255,255,.5); opacity:1; width:8px; height:8px; border-radius:9999px; transition:all .3s; margin:0 !important; }
+        .hero2-pagination .swiper-pagination-bullet-active { background:#fff; width:32px; height:8px; border-radius:9999px; }
+        .hero2-cards { background:#fff; border-top:1px solid #F1F5F9; padding:20px 0 24px; }
+        .hero2-cards-inner { max-width:1180px; margin:0 auto; padding:0 20px; display:flex; flex-wrap:nowrap; justify-content:center; gap:10px; }
+        @media(max-width:680px){ .hero2-outer { padding:0 6px; gap:4px; } .hero2-arr { width:30px; height:30px; font-size:18px; } .hero2-slide { height:290px; } .hero2-content { padding:18px 18px; } .hero2-content h1 { font-size:18px; } }
+
+        /* ===== CALENDÁRIO 2.0 ===== */
+        .cal2-section { background:linear-gradient(135deg,#f8f9ff 0%,#eef2ff 100%); }
+        .cal2-header { text-align:center; padding:52px 20px 28px; }
+        .cal2-header h2 { font-size:clamp(24px,4vw,36px); font-weight:800; color:#111827; margin:0 0 8px; }
+        .cal2-inst { font-size:13px; color:#6B7280; margin:0; line-height:1.8; }
+        .cal2-nav { display:flex; align-items:center; justify-content:center; gap:14px; margin:0 auto 36px; }
+        .cal2-nav-btn { background:#fff; border:1.5px solid #E5E7EB; border-radius:8px; padding:8px 18px; font-size:13px; font-weight:600; cursor:pointer; color:#374151; display:flex; align-items:center; gap:5px; transition:.15s; white-space:nowrap; }
+        .cal2-nav-btn:hover:not(:disabled) { background:#F3F4F6; }
+        .cal2-nav-btn:disabled { opacity:.35; cursor:default; }
+        .cal2-nav-month { font-size:20px; font-weight:800; color:#111827; min-width:160px; text-align:center; }
+        .cal2-sec { max-width:1180px; margin:0 auto; padding:0 20px 36px; }
+        .cal2-sec-title { font-size:22px; font-weight:800; color:#111827; margin:0 0 18px; }
+        .cal2-sec-month { font-size:18px; font-weight:700; color:#374151; margin:0 0 14px; }
+        .cal2-week-row { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; }
+        .cal2-week-row::-webkit-scrollbar { height:4px; } .cal2-week-row::-webkit-scrollbar-thumb { background:#E5E7EB; border-radius:2px; }
+        /* ── Semana: article cards ── */
+        .article-card { display:flex; flex-direction:row; align-items:center; gap:6px; width:371px; height:191px; position:relative; flex-shrink:0; scroll-snap-align:start; }
+        .card-img { width:174px; height:191px; background:#EBE9E9; border-radius:12px; overflow:visible; flex-shrink:0; position:relative; }
+        .card-img__inner { width:100%; height:100%; border-radius:12px; overflow:hidden; position:relative; }
+        .card-img img { width:100%; height:100%; object-fit:cover; display:block; }
+        .card-img__day { position:absolute; bottom:8px; left:8px; z-index:2; }
+        .day-box { width:52px; height:52px; background:#FF7937; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        .day-box__number { font-size:38px; font-weight:800; line-height:1; letter-spacing:-0.04em; color:#F7F8F9; font-family:'Geist',sans-serif; }
+        .day-box__week { font-size:7px; font-weight:400; color:#99310E; margin-top:-4px; text-align:center; font-family:'Geist',sans-serif; }
+        .card-content { width:191px; height:191px; border-radius:12px; position:relative; flex-shrink:0; background:#FFFFFF; border:0.77px solid #E5E7EB; overflow:hidden; clip-path:path('M 0 0 L 179 0 A 12 12 0 0 1 191 12 L 191 179 A 12 12 0 0 1 179 191 L 0 191 Q 28 95.5 0 0 Z'); }
+        .card-content__body { position:absolute; left:20px; top:24px; width:151px; display:flex; flex-direction:column; gap:9px; }
+        .card-content__tags { display:flex; flex-direction:row; align-items:center; gap:0; }
+        .tag-category { display:inline-flex; align-items:center; justify-content:center; padding:5px 9px; background:#F2F2E9; border-radius:20px; font-size:9px; font-weight:500; color:#0E0E0F; white-space:nowrap; }
+        .tag-time { display:inline-flex; align-items:center; gap:6px; padding:6px 8px; font-size:10px; font-weight:400; color:#626568; white-space:nowrap; }
+        .tag-time__dot { width:3px; height:3px; background:#626568; border-radius:50%; flex-shrink:0; }
+        .card-content__title { font-size:13px; font-weight:600; line-height:120%; color:#0E0E0F; margin:0; width:151px; }
+        .btn-acesse { display:inline-flex; align-items:center; justify-content:center; padding:5px 9px; background:#FF7937; border-radius:20px; font-size:9px; font-weight:500; color:#FFFFFF; width:fit-content; cursor:pointer; border:none; text-decoration:none; }
+        .card-content__stats { position:absolute; left:20px; bottom:20px; display:flex; flex-direction:row; align-items:center; gap:21px; }
+        .stat { display:flex; align-items:center; gap:3px; font-size:9px; font-weight:500; color:#626568; }
+        .stat svg { width:15px; height:15px; flex-shrink:0; }
+        .card-content__next { position:absolute; width:36px; height:36px; right:8px; bottom:8px; background:#FFFFFF; border:0.77px solid #EAECEE; border-radius:77px; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:2; }
+        .cal2-wc-turma-title { font-size:13px; font-weight:800; color:var(--tc-neutral-900); line-height:1.3; }
+        .cal2-wc-turma-desc { font-size:11px; color:var(--tc-neutral-500); line-height:1.4; }
+        .cal2-grid2 { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+        .cal2-cdow { text-align:center; font-size:10px; font-weight:700; color:#9CA3AF; padding:9px 4px; text-transform:uppercase; letter-spacing:.04em; }
+        .cal2-cell { min-height:90px; padding:6px 6px 5px; border:1px solid #E5E7EB; border-radius:8px; box-sizing:border-box; position:relative; background:#fff; }
+        .cal2-cell.ce { background:#FAFAFA; }
+        .cal2-cell.ct { outline:2px solid #EAB308; outline-offset:-2px; }
+        .cal2-cell.ch { border-left:3px solid var(--ec,#E5E7EB); }
+        .cal2-cell .cn { font-size:12px; font-weight:700; color:#D1D5DB; line-height:1; margin-bottom:2px; }
+        .cal2-cell.ch .cn { color:var(--ec,#374151); }
+        .cal2-cell .ci { position:absolute; top:3px; right:4px; font-size:12px; line-height:1; }
+        .cal2-cell .cv { font-size:10px; font-weight:700; color:var(--ec,#374151); line-height:1.3; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; margin-bottom:2px; }
+        .cal2-cell .cd { font-size:9px; color:#9CA3AF; line-height:1.35; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+        @media(max-width:600px){ .cal2-cell { min-height:62px; padding:3px 3px 2px; } .cal2-cell .cd { display:none; } .cal2-cell .cv { font-size:9px; } .cal2-wcard { flex:0 0 170px; } }
+        .cal2-legend { background:#fff; border:1px solid #E5E7EB; border-radius:12px; padding:16px 20px; margin-bottom:14px; }
+        .cal2-legend h4 { font-size:13px; font-weight:700; color:#374151; margin:0 0 12px; }
+        .cal2-leg-items { display:flex; flex-wrap:wrap; gap:10px; }
+        .cal2-leg-item { display:flex; align-items:center; gap:7px; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600; }
+        .leg-prova { background:#FEE2E2; color:#991B1B; }
+        .leg-fer   { background:#DCFCE7; color:#166534; }
+        .leg-aula  { background:#DBEAFE; color:#1E40AF; }
+        .leg-video { background:#EDE9FE; color:#5B21B6; }
+        .leg-exerc { background:#FED7AA; color:#92400E; }
+        .cal2-summary { background:#EFF6FF; border:1px solid #BFDBFE; border-radius:12px; padding:14px 20px; font-size:13px; color:#1E40AF; line-height:1.8; }
+
+        /* Semestre view */
+        .cal-semestre-linha { display:flex; flex-direction:column; gap:12px; }
+        .cal-evento {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid var(--cinza-md);
+            background: #fff;
+        }
+        .cal-evento.futuro { opacity: .5; }
+        .cal-evento-data {
+            min-width: 52px;
+            text-align: center;
+        }
+        .cal-evento-data .mes { font-size: 10px; text-transform: uppercase; font-weight: 700; color: var(--texto-sec); }
+        .cal-evento-data .dia { font-size: 28px; font-weight: 800; color: var(--laranja); line-height: 1; }
+        .cal-evento-info h4 { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+        .cal-evento-info p  { font-size: 13px; color: var(--texto-sec); margin: 0; }
+        .cal-evento-badge {
+            margin-left: auto;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .badge-aula    { background: var(--tc-neutral-100); color: var(--tc-neutral-700); }
+        .badge-prova   { background: #FFF0E8; color: var(--laranja); }
+        .badge-feriado { background: var(--cinza-md); color: var(--texto-sec); }
+
+        /* ===== MATERIAIS ===== */
+        .mat-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--cinza-md);
+            padding-bottom: 0;
+        }
+        .mat-tab {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--texto-sec);
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: .2s;
+        }
+        .mat-tab.active, .mat-tab:hover { color: var(--tc-neutral-900); border-bottom-color: var(--tc-neutral-900); }
+        .mat-panel { display: none; padding-top: 24px; }
+        .mat-panel.active { display: block; }
+
+        /* Estante */
+        .livros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .livro-card {
+            border: 1px solid var(--cinza-md);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: box-shadow .2s;
+        }
+        .livro-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+        .livro-capa {
+            height: 140px;
+            background: linear-gradient(135deg, var(--verde) 0%, var(--verde-esc) 100%);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px;
+        }
+        .livro-capa.laranja-bg { background: var(--laranja); }
+        .livro-capa.cinza-bg   { background: var(--tc-neutral-700); }
+        .livro-info { padding: 14px; }
+        .livro-info h4 { font-size: 14px; font-weight: 700; margin: 0 0 4px; color: var(--texto); line-height: 1.3; }
+        .livro-info .autor { font-size: 12px; color: var(--texto-sec); margin-bottom: 10px; }
+        .livro-info a {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--verde);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .livro-info a:hover { text-decoration: underline; }
+
+        /* Videoteca */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .video-card {
+            border: 1px solid var(--cinza-md);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .video-thumb {
+            height: 160px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+        }
+        .video-thumb::after {
+            content: '▶';
+            width: 52px; height: 52px;
+            background: var(--laranja);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            color: #fff;
+        }
+        .video-info { padding: 14px; }
+        .video-info h4 { font-size: 14px; font-weight: 700; margin: 0 0 6px; color: var(--texto); }
+        .video-info p  { font-size: 12px; color: var(--texto-sec); margin: 0; }
+        .video-tag { display: inline-block; margin-top: 8px; background: var(--cinza-cl); padding: 3px 10px; border-radius: 20px; font-size: 11px; color: var(--texto-sec); }
+
+        /* Ferramentas */
+        .ferramentas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .ferr-card {
+            border: 1px solid var(--cinza-md);
+            border-radius: 10px;
+            padding: 20px;
+            transition: box-shadow .2s;
+        }
+        .ferr-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+        .ferr-card .ferr-logo { width:36px; height:36px; background:var(--tc-neutral-100); border-radius:8px; margin-bottom:12px; }
+        .ferr-card h4 { font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+        .ferr-card p  { font-size: 13px; color: var(--texto-sec); margin: 0 0 12px; line-height: 1.5; }
+        .ferr-card a  { font-size: 13px; font-weight: 600; color: var(--tc-neutral-900); text-decoration: none; }
+        .ferr-card a:hover { text-decoration: underline; }
+
+        /* Ludoteca */
+        .ludoteca-list { display: flex; flex-direction: column; gap: 16px; }
+        .jogo-card {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 20px;
+            border: 1px solid var(--cinza-md);
+            border-radius: 10px;
+        }
+        .jogo-icon { width:44px; height:44px; border-radius:8px; background:var(--tc-neutral-100); flex-shrink:0; }
+        .jogo-card h4 { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+        .jogo-card p  { font-size: 14px; color: var(--texto-sec); margin: 0 0 12px; }
+        .jogo-card a  { font-size: 13px; font-weight: 600; color: var(--tc-neutral-900); text-decoration: none; }
+        .jogo-card a:hover { text-decoration: underline; }
+
+        /* ===== DINÂMICA DA AULA ===== */
+        .situacao-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 700px) {
+            .situacao-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 400px) {
+            .situacao-grid { grid-template-columns: 1fr; }
+        }
+        .situacao-card {
+            background: #fff;
+            border: 1px solid var(--cinza-md);
+            border-radius: 12px;
+            padding: 24px;
+            cursor: pointer;
+            transition: box-shadow .2s, transform .2s;
+        }
+        .situacao-card:hover {
+            box-shadow: 0 6px 24px rgba(0,0,0,.1);
+            transform: translateY(-2px);
+            border-color: var(--laranja);
+        }
+        .situacao-card .sit-num { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:var(--tc-neutral-100); font-size:13px; font-weight:700; color:var(--tc-neutral-600); margin-bottom:12px; }
+        .situacao-card h3 { font-size: 16px; font-weight: 700; color: var(--texto); margin: 0 0 8px; }
+        .situacao-card p  { font-size: 13px; color: var(--texto-sec); margin: 0; line-height: 1.6; }
+        .situacao-card .sit-mais {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--tc-neutral-500);
+        }
+
+        /* Expandable card detail */
+        .sit-detail {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--cinza-cl);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--texto);
+            line-height: 1.7;
+        }
+        .situacao-card.open .sit-detail { display: block; }
+        .situacao-card.open .sit-mais { color: var(--tc-neutral-900); }
+
+        /* Normas */
+        .normas-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+        .norma-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: #fff;
+            border: 1px solid var(--cinza-md);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--texto);
+            transition: box-shadow .2s;
+            flex: 1;
+            min-width: 240px;
+        }
+        .norma-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,.1); color: var(--texto); }
+        .norma-icon { width:36px; height:36px; background:var(--tc-neutral-100); border-radius:8px; flex-shrink:0; }
+        .norma-item h4 { font-size: 14px; font-weight: 700; margin: 0 0 2px; }
+        .norma-item p  { font-size: 12px; color: var(--texto-sec); margin: 0; }
+
+        /* ===== CONTATO ===== */
+        .contato-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 600px) {
+            .contato-grid { grid-template-columns: 1fr; }
+        }
+        .contato-card {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 24px;
+            background: #fff;
+            border: 1px solid var(--cinza-md);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--texto);
+            transition: box-shadow .2s, border-color .2s;
+        }
+        .contato-card:hover { box-shadow: var(--tc-shadow-1); color: var(--tc-neutral-900); }
+        .contato-card .c-icon {
+            width: 52px; height: 52px;
+            border-radius: 12px;
+            background: var(--cinza-cl);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .contato-card .c-icon.laranja { background: var(--tc-neutral-100); }
+        .contato-card .c-icon.verde   { background: var(--tc-neutral-100); }
+        .contato-card h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+        .contato-card p  { font-size: 14px; color: var(--texto-sec); margin: 0 0 6px; }
+        .contato-card .sla { font-size: 12px; background: var(--cinza-cl); padding: 3px 10px; border-radius: 20px; display: inline-block; }
+        .contato-card .login-aviso { font-size: 11px; color: var(--texto-sec); margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+
+        /* Horário atendimento */
+        .atendimento-box {
+            margin-top: 32px;
+            background: var(--cinza-cl);
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .atendimento-box h3 { font-size: 18px; font-weight: 700; margin: 0 0 16px; }
+        .horario-lista { display: flex; flex-direction: column; gap: 10px; }
+        .horario-item { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+        .horario-item .dia-h { font-weight: 700; min-width: 120px; }
+        .horario-item .hora  { color: var(--texto-sec); }
+
+        /* ===== FOOTER ===== */
+        .iva-footer {
+            background: var(--verde-esc);
+            color: rgba(255,255,255,.8);
+            padding: 48px 0 24px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        @media (max-width: 800px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+        .footer-brand .brand-name { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+        .footer-brand .brand-desc { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+        .footer-brand .ifrn-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,.1);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: rgba(255,255,255,.8);
+        }
+        .footer-col h4 { font-size: 13px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        .footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+        .footer-col ul a { color: rgba(255,255,255,.7); text-decoration: none; font-size: 13px; transition: color .2s; }
+        .footer-col ul a:hover { color: #fff; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+        }
+        .footer-bottom a { color: rgba(255,255,255,.6); text-decoration: none; }
+        .footer-bottom a:hover { color: #fff; }
+
+        /* ===== AVISO BANNER ===== */
+        .aviso-banner {
+            background: var(--laranja);
+            color: #fff;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .aviso-banner strong { font-weight: 700; }
+        .aviso-banner a { color: #fff; font-weight: 700; text-decoration: underline; }
+        .aviso-fechar {
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            margin-left: 12px;
+            vertical-align: middle;
+        }
+
+        /* ===== SCROLL TO TOP ===== */
+        .btn-scroll-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px; height: 44px;
+            background: var(--laranja);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s;
+            text-decoration: none;
+            z-index: 500;
+        }
+        .btn-scroll-top.visible { opacity: 1; pointer-events: auto; }
+        .btn-scroll-top:hover { background: var(--laranja); color: #fff; }
+
+        /* ===== ACESSIBILIDADE ===== */
+        :focus-visible { outline: 3px solid var(--tc-neutral-900); outline-offset: 2px; }
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: auto;
+            width: 1px; height: 1px;
+            overflow: hidden;
+        }
+        .skip-link:focus {
+            position: fixed;
+            left: 12px; top: 12px;
+            width: auto; height: auto;
+            padding: 8px 16px;
+            background: var(--tc-neutral-900);
+            color: #fff;
+            border-radius: 6px;
+            font-weight: 700;
+            z-index: 9999;
+        }
+
+        /* ===== AOS OVERRIDES ===== */
+        [data-aos] { transition-duration: 500ms !important; }
+
+        /* ===================================================
+           HAMBURGER MENU
+        =================================================== */
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 300;
+            flex-shrink: 0;
+        }
+        .ham-line {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--tc-neutral-900);
+            border-radius: 2px;
+            transition: transform 0.25s, opacity 0.25s;
+        }
+        .hamburger-btn[aria-expanded="true"] .ham-line:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger-btn[aria-expanded="true"] .ham-line:nth-child(2) { opacity: 0; }
+        .hamburger-btn[aria-expanded="true"] .ham-line:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Mobile drawer */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(300px, 82vw);
+            height: 100vh;
+            background: #fff;
+            z-index: 250;
+            box-shadow: -4px 0 28px rgba(0,0,0,.14);
+            padding: 80px 28px 32px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s cubic-bezier(.4,0,.2,1);
+            overflow-y: auto;
+        }
+        .mobile-menu.open { right: 0; }
+        .mobile-nav { display: flex; flex-direction: column; gap: 0; }
+        .mobile-nav a {
+            display: block;
+            padding: 16px 0;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--tc-neutral-900);
+            text-decoration: none;
+            border-bottom: 1px solid var(--tc-neutral-100);
+            transition: color 0.2s, padding-left 0.2s;
+        }
+        .mobile-nav a:hover { color: var(--laranja); padding-left: 6px; }
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.35);
+            z-index: 249;
+            backdrop-filter: blur(2px);
+        }
+        .mobile-overlay.open { display: block; }
+
+        /* ===================================================
+           RESPONSIVE — TABLET (601px – 1024px)
+        =================================================== */
+        @media (max-width: 1024px) {
+            /* Nav: hide desktop links, show hamburger */
+            .hamburger-btn { display: flex; }
+            .navbar .navbar-nav { display: none !important; }
+            .navbar .group-btn-right { display: none !important; }
+            .navbar { padding: 0 20px; }
+
+            /* Hero carousel */
+            .hero2-cards-inner { flex-wrap: wrap; gap: 12px; }
+
+            /* Calendar section */
+            .cal2-sec { padding: 0 20px 28px; }
+        }
+
+        /* ===================================================
+           RESPONSIVE — MOBILE (≤ 600px)
+        =================================================== */
+        @media (max-width: 600px) {
+            /* ── Navbar ── */
+            .navbar { min-height: 60px; padding: 0 16px; }
+            .aviso-banner { font-size: 12px; padding: 10px 44px 10px 16px; text-align: left; position: relative; }
+            .aviso-fechar { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
+
+            /* ── Hero carousel ── */
+            .hero2-outer { padding: 0 8px; gap: 6px; }
+            .hero2-arr { width: 28px; height: 28px; font-size: 16px; }
+            .hero2-slide { height: 260px; }
+            .hero2-content { padding: 16px; }
+            .hero2-content h1 { font-size: 17px; }
+            .hero2-content p { font-size: 13px; }
+            .hero2-cards-inner { flex-wrap: wrap; padding: 0 12px; gap: 10px; }
+            .hero2-cards-inner .article-card { width: 100%; }
+
+            /* ── Semana: cards em coluna ── */
+            .cal2-week-row {
+                flex-direction: column;
+                overflow-x: visible;
+                padding-bottom: 0;
+                gap: 12px;
+                scroll-snap-type: none;
+            }
+            .article-card {
+                flex-direction: column;
+                width: 100%;
+                height: auto;
+                gap: 0;
+            }
+            .card-img {
+                width: 100%;
+                height: 190px;
+                border-radius: 12px 12px 0 0;
+                flex-shrink: 0;
+            }
+            .card-img__inner { border-radius: 12px 12px 0 0; }
+            .card-content {
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                border-radius: 0 0 12px 12px !important;
+                border-top: none;
+                display: flex;
+                flex-direction: column;
+                padding: 16px 16px 52px;
+                clip-path: none !important;
+            }
+            .card-content__body {
+                position: static;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 0;
+            }
+            .card-content__title { width: 100%; font-size: 14px; }
+            .card-content__stats {
+                position: static;
+                padding: 12px 0 0;
+            }
+            .card-content__next { right: 10px; bottom: 10px; }
+
+            /* ── Calendário ── */
+            .cal2-header { padding: 28px 16px 18px; }
+            .cal2-header h2 { font-size: clamp(20px,6vw,28px); }
+            .cal2-inst { font-size: 12px; }
+            .cal2-nav { gap: 8px; margin-bottom: 20px; }
+            .cal2-nav-btn { padding: 6px 10px; font-size: 11px; }
+            .cal2-nav-month { font-size: 15px; min-width: 100px; }
+            .cal2-sec { padding: 0 14px 20px; }
+            .cal2-sec-title { font-size: 17px; margin-bottom: 12px; }
+            .cal2-sec-month { font-size: 15px; }
+            .cal2-cell { min-height: 58px; padding: 3px 3px 2px; }
+            .cal2-cell .cd { display: none; }
+
+            /* ── Disciplinas ── */
+            .disciplinas-grid { grid-template-columns: 1fr !important; }
+
+            /* ── Dinâmica situação grid ── */
+            .situacao-grid { grid-template-columns: 1fr 1fr; }
+
+            /* ── Footer ── */
+            .footer-inner { padding: 0 16px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 20px; }
+            .iva-footer { padding: 32px 0 20px; }
+
+            /* ── Scroll top ── */
+            .btn-scroll-top { width: 38px; height: 38px; font-size: 17px; bottom: 16px; right: 16px; }
+
+            /* ── Comunicados grid ── */
+            .com-grid { grid-template-columns: 1fr; gap: 14px; }
+
+            /* ── Repertório tools ── */
+            .ferr-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Skip Navigation -->
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <!-- Aviso em destaque -->
+    <div class="aviso-banner" id="aviso-banner" role="alert" aria-live="polite">
+        <strong>Aviso:</strong> Próxima aula — 13/03 (Design Editorial & Identidade Visual). Material disponível em Materiais &gt; Semana.
+        <button class="aviso-fechar" onclick="document.getElementById('aviso-banner').style.display='none'" aria-label="Fechar aviso">×</button>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="#inicio" class="navbar-brand" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+            <img src="assets/imgs/page/logo-iva.jpeg" alt="Logo IVA" style="width:42px;height:42px;border-radius:8px;object-fit:cover;display:block;flex-shrink:0">
+        </a>
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link fw-medium" href="/sobre">Sobre</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-medium" href="#disciplinas">Disciplinas</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-medium" href="#calendario">Agenda</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-medium" href="#materiais">Repertório</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-medium" href="#dinamica" style="display:flex;align-items:center;gap:6px">
+                    Combinados
+                    <span class="badge bg-100 text-900" style="font-size:10px;font-weight:700;padding:2px 8px">Novo</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-medium" href="/cronogramas">Cronogramas</a>
+            </li>
+        </ul>
+
+        <div class="group-btn-right">
+            <button aria-label="Alternar tema" id="theme-toggle" style="background:none;border:none;cursor:pointer;padding:8px;display:flex;align-items:center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+        </div>
+
+        <!-- Hamburger (mobile/tablet) -->
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+        </button>
+    </div>
+
+    <!-- Mobile menu drawer -->
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true" role="dialog" aria-label="Menu de navegação">
+        <nav class="mobile-nav">
+            <a href="/sobre">Sobre</a>
+            <a href="#disciplinas">Disciplinas</a>
+            <a href="#calendario">Agenda</a>
+            <a href="#materiais">Repertório</a>
+            <a href="#dinamica">Combinados</a>
+            <a href="/cronogramas">Cronogramas</a>
+        </nav>
+    </div>
+    <div id="mobile-overlay" class="mobile-overlay"></div>
+
+    <!-- ===================================================== -->
+    <!-- MAIN -->
+    <!-- ===================================================== -->
+    <main id="conteudo-principal">
+
+        <!-- =========== INÍCIO — HERO CARROSSEL =========== -->
+        <section id="inicio" aria-label="Início" class="hero2-section">
+            <div class="hero2-outer">
+                <button class="hero2-arr" id="hero2-prev" aria-label="Slide anterior">&#8249;</button>
+                <div class="swiper hero2-swiper" id="hero2-swiper">
+                    <div class="swiper-wrapper" id="hero2-wrapper">
+                        <!-- slides injetados via JS -->
+                    </div>
+                    <div class="swiper-pagination hero2-pagination" id="hero2-pagination"></div>
+                </div>
+                <button class="hero2-arr" id="hero2-next" aria-label="Próximo slide">&#8250;</button>
+            </div>
+            <div class="hero2-cards">
+                <div id="hero-cards-inner" class="hero2-cards-inner">
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== COMUNICADOS =========== -->
+        <section id="comunicados" aria-label="Comunicados">
+            <div class="container">
+                <div class="section-title mb-30">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+                    <h5 class="fw-bold ms-2 me-3">Comunicados</h5>
+                    <p class="text-500 mb-0 d-none d-md-block" style="font-size:14px">Avisos, códigos e links importantes do semestre</p>
+                </div>
+                <div id="com-grid" class="com-grid"></div>
+            </div>
+        </section>
+
+        <!-- =========== DISCIPLINAS =========== -->
+        <section id="disciplinas" class="sec-padding" aria-label="Disciplinas 2026.1">
+            <div class="container">
+                <div class="section-title mb-30">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+                    <h5 class="fw-bold ms-2 me-3">Disciplinas 2026.1</h5>
+                    <p class="text-500 mb-0 d-none d-md-block" style="font-size:14px">DCV I · Planejamento Visual em Design para Web</p>
+                </div>
+
+                <div class="disciplinas-grid disciplinas-grid-2" data-aos="fade-up">
+
+                    <!-- DCV I -->
+                    <div class="disc-card">
+                        <div class="disc-card-header">
+                            <a class="badge bg-100 text-900 mb-2 d-inline-block" href="#" style="font-size:11px;font-weight:700;text-decoration:none">TIN.1247 · 30h · 40 Aulas · 1º Multimídia</a>
+                            <h3>Design e Comunicação Visual I</h3>
+                        </div>
+                        <div class="disc-card-body">
+                            <div class="disc-turmas">
+                                <div class="disc-turma">
+                                    <span class="disc-turma-badge" style="background:var(--laranja)">Mat</span>
+                                    <span>155159 · Terça 10:30–12:00 · 40 alunos</span>
+                                </div>
+                                <div class="disc-turma">
+                                    <span class="disc-turma-badge" style="background:var(--verde)">Vesp</span>
+                                    <span>155215 · Sexta (vespertino) · 39 alunos</span>
+                                </div>
+                            </div>
+                            <div class="disc-meta">
+                                <span>Linguagem Visual</span>
+                                <span>Gestalt</span>
+                                <span>Sintaxe Visual</span>
+                                <span>História do Design</span>
+                            </div>
+                            <p>Fundamentos da linguagem visual — signo, percepção, sintaxe da imagem e Gestalt — aliados à história do design gráfico: Arts &amp; Crafts, Art Nouveau, Bauhaus e design brasileiro. Foco em repertório visual e análise de cartazes.</p>
+                            <div class="disc-aulas-card" id="disc-aulas-d1">
+                                <div class="disc-aulas-label">Aulas previstas · por turno</div>
+                                <div class="disc-aulas-total">
+                                    <strong>40</strong>
+                                    <span>aulas / turno</span>
+                                </div>
+                                <div style="display:flex;flex-direction:column;gap:10px">
+                                    <div>
+                                        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--laranja);text-transform:uppercase;margin-bottom:6px">Matutino · Terças</div>
+                                        <div class="disc-aulas-boxes">
+                                            <div class="disc-aulas-box cumpridas">
+                                                <span class="disc-aulas-box-lbl">Cumpridas</span>
+                                                <span class="disc-aulas-box-num" id="disc-aulas-d1m-cum">—</span>
+                                            </div>
+                                            <div class="disc-aulas-box a-realizar">
+                                                <span class="disc-aulas-box-lbl">A realizar</span>
+                                                <span class="disc-aulas-box-num" id="disc-aulas-d1m-falt">—</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--verde);text-transform:uppercase;margin-bottom:6px">Vespertino · Sextas</div>
+                                        <div class="disc-aulas-boxes">
+                                            <div class="disc-aulas-box cumpridas" style="background:#8B5CF6">
+                                                <span class="disc-aulas-box-lbl">Cumpridas</span>
+                                                <span class="disc-aulas-box-num" id="disc-aulas-d1v-cum">—</span>
+                                            </div>
+                                            <div class="disc-aulas-box a-realizar" style="background:#A78BFA">
+                                                <span class="disc-aulas-box-lbl">A realizar</span>
+                                                <span class="disc-aulas-box-num" id="disc-aulas-d1v-falt">—</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="disc-links" style="flex-direction:column;align-items:stretch;gap:8px;">
+                                <!-- Matutino -->
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                    <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:#999;min-width:32px;text-transform:uppercase;">Mat</span>
+                                    <a href="https://classroom.google.com/c/Nzk2NjgwMjAwMDA3?cjc=os7q33ik" target="_blank" rel="noopener" class="btn btn-dark btn-sm" style="display:inline-flex;align-items:center;gap:5px;">
+                                        Sala Virtual
+                                        <small style="color:rgba(255,255,255,.6);">Classroom</small>
+                                    </a>
+                                    <a href="/assets/disciplinas/DCV1_DocAluno_Matutino_2026_1.pdf" target="_blank" rel="noopener" class="btn btn-sm" style="background:#1a5c38;color:#fff;display:inline-flex;align-items:center;gap:5px;">
+                                        Doc. do Aluno
+                                        <small style="color:rgba(255,255,255,.6);">Matutino</small>
+                                    </a>
+                                </div>
+                                <!-- Vespertino -->
+                                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                    <span style="font-size:10px;font-weight:700;letter-spacing:.04em;color:#999;min-width:32px;text-transform:uppercase;">Vesp</span>
+                                    <a href="https://classroom.google.com/c/Nzk2NjgyNjI1ODkz?cjc=k5ld775y" target="_blank" rel="noopener" class="btn btn-dark btn-sm" style="display:inline-flex;align-items:center;gap:5px;">
+                                        Sala Virtual
+                                        <small style="color:rgba(255,255,255,.6);">Classroom</small>
+                                    </a>
+                                    <a href="/assets/disciplinas/DCV1_DocAluno_Vespertino_2026_1.pdf" target="_blank" rel="noopener" class="btn btn-sm" style="background:#1a5c38;color:#fff;display:inline-flex;align-items:center;gap:5px;">
+                                        Doc. do Aluno
+                                        <small style="color:rgba(255,255,255,.6);">Vespertino</small>
+                                    </a>
+                                </div>
+                                <!-- SUAP compartilhado -->
+                                <div>
+                                    <a href="https://suap.ifrn.edu.br" target="_blank" rel="noopener" class="btn bg-100 text-900 btn-sm">SUAP</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plan.Web -->
+                    <div class="disc-card">
+                        <div class="disc-card-header">
+                            <a class="badge bg-100 text-900 mb-2 d-inline-block" href="#" style="font-size:11px;font-weight:700;text-decoration:none">TIN.0404 · 60h · 4º Multimídia</a>
+                            <h3>Planejamento Visual em Design para Web</h3>
+                        </div>
+                        <div class="disc-card-body">
+                            <div class="disc-turmas">
+                                <div class="disc-turma">
+                                    <span class="disc-turma-badge" style="background:var(--laranja)">Mat</span>
+                                    <span>155201 · Ter 08:50 + Qua 08:50 · 35 alunos</span>
+                                </div>
+                                <div class="disc-turma">
+                                    <span class="disc-turma-badge" style="background:var(--verde)">Vesp</span>
+                                    <span>155257 · Qua 13:00 + Sex 16:30 · 22 alunos</span>
+                                </div>
+                            </div>
+                            <div class="disc-meta">
+                                <span>UX/UI</span>
+                                <span>Grid &amp; Tipografia</span>
+                                <span>Figma</span>
+                                <span>Prototipagem</span>
+                            </div>
+                            <p>Fundamentos do planejamento visual para plataformas web: UX/UI, sistemas de grid, tipografia digital, prototipagem no Figma, design system e introdução a HTML/CSS. Projeto integrador de site completo.</p>
+                            <div class="disc-aulas-card" id="disc-aulas-pw">
+                                <div class="disc-aulas-label">Aulas previstas</div>
+                                <div class="disc-aulas-total">
+                                    <strong id="disc-aulas-pw-total">—</strong>
+                                    <span>Total</span>
+                                </div>
+                                <div class="disc-aulas-boxes">
+                                    <div class="disc-aulas-box cumpridas">
+                                        <span class="disc-aulas-box-lbl">Cumpridas</span>
+                                        <span class="disc-aulas-box-num" id="disc-aulas-pw-cum">—</span>
+                                    </div>
+                                    <div class="disc-aulas-box a-realizar">
+                                        <span class="disc-aulas-box-lbl">A realizar</span>
+                                        <span class="disc-aulas-box-num" id="disc-aulas-pw-falt">—</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="disc-links">
+                                <a href="https://classroom.google.com" target="_blank" rel="noopener" class="btn btn-dark btn-sm">
+                                    Sala Virtual
+                                    <small>Google Classroom</small>
+                                </a>
+                                <a href="https://suap.ifrn.edu.br" target="_blank" rel="noopener" class="btn bg-100 text-900 btn-sm">SUAP</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== CALENDÁRIO =========== -->
+        <section id="calendario" class="cal2-section" aria-label="Calendário Acadêmico 2026.1">
+            <!-- Cabeçalho -->
+            <div class="cal2-header">
+                <h2>Calendário Acadêmico 2026.1</h2>
+                <p class="cal2-inst">IFRN — Campus Natal Centro Histórico<br>Prof.ª Ivana dos Santos de Lima e Souza Costa</p>
+            </div>
+            <!-- Navegação por mês -->
+            <div class="cal2-nav">
+                <button class="cal2-nav-btn" id="cal2-prev" aria-label="Mês anterior">&#8249; Anterior</button>
+                <span class="cal2-nav-month" id="cal2-month-nav">Março 2026</span>
+                <button class="cal2-nav-btn" id="cal2-next" aria-label="Próximo mês">Próximo &#8250;</button>
+            </div>
+            <!-- Semana Atual -->
+            <div class="cal2-sec">
+                <h3 class="cal2-sec-title">Semana Atual</h3>
+                <div class="cal2-week-row" id="cal2-week-row"></div>
+            </div>
+            <!-- Calendário do Mês -->
+            <div class="cal2-sec">
+                <h3 class="cal2-sec-title">Calendário do Mês</h3>
+                <p class="cal2-sec-month" id="cal2-month-label">Março De 2026</p>
+                <div class="cal2-grid2" id="cal2-grid">
+                    <div class="cal2-cdow">Dom</div>
+                    <div class="cal2-cdow">Seg</div>
+                    <div class="cal2-cdow">Ter</div>
+                    <div class="cal2-cdow">Qua</div>
+                    <div class="cal2-cdow">Qui</div>
+                    <div class="cal2-cdow">Sex</div>
+                    <div class="cal2-cdow">Sáb</div>
+                </div>
+            </div>
+            <!-- Legenda + Resumo -->
+            <div class="cal2-sec">
+                <div class="cal2-legend">
+                    <h4>Legenda</h4>
+                    <div class="cal2-leg-items">
+                        <span class="cal2-leg-item leg-prova">&#9679; Prova</span>
+                        <span class="cal2-leg-item leg-fer">Feriado</span>
+                        <span class="cal2-leg-item leg-aula">Aula Expositiva</span>
+                        <span class="cal2-leg-item leg-video">Vídeo Aula</span>
+                        <span class="cal2-leg-item leg-exerc">Exercício</span>
+                    </div>
+                </div>
+                <div class="cal2-summary">
+                    <strong>Disciplinas:</strong> DCV I (Design e Comunicação Visual I) e Planejamento Visual em Design para Web<br>
+                    <span style="font-size:12px">Período: 12/03/2026 a 20/07/2026 &nbsp;·&nbsp; Etapa 1: até 18/05 &nbsp;·&nbsp; Etapa 2: 19/05 a 20/07 &nbsp;·&nbsp; Provas finais: 21–22/07</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== MATERIAIS =========== -->
+        <section id="materiais" class="sec-padding" aria-label="Materiais didáticos">
+            <div class="container">
+                <div class="section-title mb-30">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+                    <h5 class="fw-bold ms-2 me-3">Materiais didáticos</h5>
+                    <p class="text-500 mb-0 d-none d-md-block" style="font-size:14px">Livros, vídeos, jogos pedagógicos e ferramentas digitais</p>
+                </div>
+
+                <div class="mat-tabs" role="tablist" aria-label="Seções de materiais">
+                    <button class="mat-tab active" role="tab" aria-selected="true" aria-controls="mat-estante" id="tab-estante">Estante</button>
+                    <button class="mat-tab" role="tab" aria-selected="false" aria-controls="mat-video" id="tab-video">Videoteca</button>
+                    <button class="mat-tab" role="tab" aria-selected="false" aria-controls="mat-ludoteca" id="tab-ludoteca">Ludoteca</button>
+                    <button class="mat-tab" role="tab" aria-selected="false" aria-controls="mat-ferramentas" id="tab-ferramentas">Ferramentas</button>
+                </div>
+
+                <!-- Estante -->
+                <div class="mat-panel active" id="mat-estante" role="tabpanel" aria-labelledby="tab-estante" data-aos="fade-up">
+                    <div class="livros-grid">
+                        <div class="livro-card">
+                            <div class="livro-capa"></div>
+                            <div class="livro-info">
+                                <h4>Grid Systems in Graphic Design</h4>
+                                <div class="autor">Josef Müller-Brockmann</div>
+                                <a href="#" target="_blank" rel="noopener">↗ Ver na Biblioteca IFRN</a>
+                            </div>
+                        </div>
+                        <div class="livro-card">
+                            <div class="livro-capa laranja-bg"></div>
+                            <div class="livro-info">
+                                <h4>A Interação das Cores</h4>
+                                <div class="autor">Josef Albers</div>
+                                <a href="#" target="_blank" rel="noopener">↗ PDF Gratuito</a>
+                            </div>
+                        </div>
+                        <div class="livro-card">
+                            <div class="livro-capa cinza-bg"></div>
+                            <div class="livro-info">
+                                <h4>Thinking with Type</h4>
+                                <div class="autor">Ellen Lupton</div>
+                                <a href="https://archive.org" target="_blank" rel="noopener">↗ Archive.org</a>
+                            </div>
+                        </div>
+                        <div class="livro-card">
+                            <div class="livro-capa"></div>
+                            <div class="livro-info">
+                                <h4>Gestalt do Objeto</h4>
+                                <div class="autor">Fayga Ostrower</div>
+                                <a href="#" target="_blank" rel="noopener">↗ Ver na Biblioteca</a>
+                            </div>
+                        </div>
+                        <div class="livro-card">
+                            <div class="livro-capa laranja-bg"></div>
+                            <div class="livro-info">
+                                <h4>Designing Brand Identity</h4>
+                                <div class="autor">Alina Wheeler</div>
+                                <a href="#" target="_blank" rel="noopener">↗ Ver na Biblioteca IFRN</a>
+                            </div>
+                        </div>
+                        <div class="livro-card">
+                            <div class="livro-capa cinza-bg"></div>
+                            <div class="livro-info">
+                                <h4>Elementos do Estilo Tipográfico</h4>
+                                <div class="autor">Robert Bringhurst</div>
+                                <a href="#" target="_blank" rel="noopener">↗ PDF — IFRN</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Videoteca -->
+                <div class="mat-panel" id="mat-video" role="tabpanel" aria-labelledby="tab-video">
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <div class="video-thumb" role="img" aria-label="Vídeo: Introdução à Tipografia"></div>
+                            <div class="video-info">
+                                <h4>Introdução à Tipografia — Por que as fontes importam</h4>
+                                <p>Vídeo introdutório sobre classificação de tipos, legibilidade e escolha tipográfica para projetos editoriais.</p>
+                                <span class="video-tag">Design Editorial</span>
+                            </div>
+                        </div>
+                        <div class="video-card">
+                            <div class="video-thumb" role="img" aria-label="Vídeo: O Círculo Cromático"></div>
+                            <div class="video-info">
+                                <h4>O Círculo Cromático e as Harmonias de Cor</h4>
+                                <p>Explicação visual do modelo RYB, harmonias complementares, análogas e triádicas com exemplos de design.</p>
+                                <span class="video-tag">Teoria da Cor</span>
+                            </div>
+                        </div>
+                        <div class="video-card">
+                            <div class="video-thumb" role="img" aria-label="Vídeo: Leis da Gestalt"></div>
+                            <div class="video-info">
+                                <h4>As Leis da Gestalt aplicadas ao Design</h4>
+                                <p>Demonstração prática das leis da proximidade, semelhança, continuidade e fechamento em peças gráficas reais.</p>
+                                <span class="video-tag">Composição &amp; Gestalt</span>
+                            </div>
+                        </div>
+                        <div class="video-card">
+                            <div class="video-thumb" role="img" aria-label="Vídeo: Construindo uma identidade visual"></div>
+                            <div class="video-info">
+                                <h4>Construindo uma Identidade Visual do Zero</h4>
+                                <p>Processo completo: brief, pesquisa de referências, conceito, desenvolvimento de logotipo e manual de marca.</p>
+                                <span class="video-tag">Identidade Visual</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ludoteca -->
+                <div class="mat-panel" id="mat-ludoteca" role="tabpanel" aria-labelledby="tab-ludoteca">
+                    <div class="ludoteca-list">
+                        <div class="jogo-card">
+                            <div class="jogo-icon"></div>
+                            <div>
+                                <h4>Barnum Deck — Cartas de Referência Visual</h4>
+                                <p>Jogo de cartas para desenvolver repertório visual e análise crítica de projetos gráficos. Usado em dinâmicas de grupo para discutir escolhas de design.</p>
+                                <a href="#" target="_blank" rel="noopener">📥 Download das regras</a>
+                            </div>
+                        </div>
+                        <div class="jogo-card">
+                            <div class="jogo-icon"></div>
+                            <div>
+                                <h4>Jogo das Harmonias de Cor</h4>
+                                <p>Atividade prática para identificar e criar harmonias cromáticas. Cada grupo recebe cartões e precisa montar combinações coerentes com as regras do círculo cromático.</p>
+                                <a href="#" target="_blank" rel="noopener">📥 Material para impressão</a>
+                            </div>
+                        </div>
+                        <div class="jogo-card">
+                            <div class="jogo-icon"></div>
+                            <div>
+                                <h4>Caça à Gestalt — Análise de Marcas</h4>
+                                <p>Atividade de observação: cada equipe analisa logos conhecidos e identifica quais leis da Gestalt foram aplicadas. Apresentação e debate em sala.</p>
+                                <a href="#" target="_blank" rel="noopener">📥 Roteiro da atividade</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ferramentas -->
+                <div class="mat-panel" id="mat-ferramentas" role="tabpanel" aria-labelledby="tab-ferramentas">
+                    <div class="ferramentas-grid">
+                        <div class="ferr-card">
+                            <div class="ferr-logo"></div>
+                            <h4>NotebookLM</h4>
+                            <p>IA do Google para estudo ativo: envie PDFs e peça resumos, mapas mentais e perguntas sobre os conteúdos das disciplinas.</p>
+                            <a href="https://notebooklm.google.com" target="_blank" rel="noopener">Acessar ferramenta →</a>
+                        </div>
+                        <div class="ferr-card">
+                            <div class="ferr-logo"></div>
+                            <h4>Padlet</h4>
+                            <p>Mural colaborativo digital usado em aula para coleta de referências visuais e atividades de grupo. Link disponível no Classroom.</p>
+                            <a href="https://padlet.com" target="_blank" rel="noopener">Acessar ferramenta →</a>
+                        </div>
+                        <div class="ferr-card">
+                            <div class="ferr-logo"></div>
+                            <h4>Canva for Education</h4>
+                            <p>Ferramenta de design visual com acesso gratuito para estudantes. Usado para protótipos rápidos e atividades práticas em sala.</p>
+                            <a href="https://www.canva.com/education" target="_blank" rel="noopener">Acessar ferramenta →</a>
+                        </div>
+                        <div class="ferr-card">
+                            <div class="ferr-logo"></div>
+                            <h4>Edpuzzle</h4>
+                            <p>Plataforma de vídeos interativos com questões embutidas. Usada para verificar a compreensão dos vídeos assistidos antes da aula.</p>
+                            <a href="https://edpuzzle.com" target="_blank" rel="noopener">Acessar ferramenta →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== DINÂMICA DA AULA =========== -->
+        <section id="dinamica" class="sec-padding bg-100" aria-label="Dinâmica da Aula">
+            <div class="container">
+                <div class="section-title mb-30">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+                    <h5 class="fw-bold ms-2 me-3">Dinâmica da Aula</h5>
+                    <p class="text-500 mb-0 d-none d-md-block" style="font-size:14px">Combinados, situações frequentes e normas</p>
+                </div>
+
+                <!-- Como as aulas acontecem -->
+                <div data-aos="fade-up" style="margin-bottom: 48px;">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 20px;">Como as aulas acontecem</h3>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;" class="como-grid">
+                        <div class="como-card">
+                            <h4>Diversidade de Mídias</h4>
+                            <p style="font-size: 14px; color: var(--texto-sec); margin: 0; line-height: 1.6;">Apresentações, vídeos, exercícios práticos, jogos pedagógicos, ferramentas digitais e referências visuais — para ativar diferentes tipos de atenção e memória.</p>
+                        </div>
+                        <div class="como-card">
+                            <h4>Ética em Sala</h4>
+                            <p style="font-size: 14px; color: var(--texto-sec); margin: 0; line-height: 1.6;">Pontualidade, uso consciente do celular, escuta ativa e respeito às entregas coletivas. As normas são conhecidas — aqui ficam acessíveis e transparentes.</p>
+                        </div>
+                        <div class="como-card">
+                            <h4>Cadência Semanal</h4>
+                            <p style="font-size: 14px; color: var(--texto-sec); margin: 0; line-height: 1.6;">A semana é a unidade básica do ritmo. Entre um encontro e o próximo há 7 dias para consolidar, pesquisar e registrar dúvidas. Esse ciclo é o coração do engajamento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards de situação -->
+                <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 20px;">Situações frequentes — clique para ver detalhes</h3>
+                <div class="situacao-grid" data-aos="fade-up" role="list" aria-label="Cards de situações">
+
+                    <div class="situacao-card" role="listitem button" tabindex="0" aria-expanded="false">
+                        <div class="sit-num" aria-hidden="true">01</div>
+                        <h3>Faltei à aula</h3>
+                        <p>O que acontece com a minha frequência?</p>
+                        <div class="sit-detail" aria-hidden="true">
+                            <strong>Frequência:</strong> A falta é registrada no diário de classe. O limite mínimo é 75% de presença. Verifique sua frequência no SUAP.<br><br>
+                            <strong>Conteúdo perdido:</strong> O material da aula estará disponível em Materiais desta semana. A reposição de falta só é possível nos casos previstos na legislação.<br><br>
+                            <strong>Ação:</strong> Acesse o Google Classroom e os Materiais do site para recuperar o conteúdo.
+                        </div>
+                        <span class="sit-mais" aria-live="polite">+ Ver detalhes</span>
+                    </div>
+
+                    <div class="situacao-card" role="listitem button" tabindex="0" aria-expanded="false">
+                        <div class="sit-num" aria-hidden="true">02</div>
+                        <h3>Cheguei atrasado</h3>
+                        <p>Posso entrar? Como fica a presença?</p>
+                        <div class="sit-detail" aria-hidden="true">
+                            <strong>Entrada:</strong> Atrasos de até 10 minutos são tolerados sem prejuízo para presença. Após 10 minutos, registra-se como atraso no diário.<br><br>
+                            <strong>Presença:</strong> Com 2 atrasos registrados, computa-se 1 falta. Regularize pelo SUAP se houver dúvida.<br><br>
+                            <strong>Ação:</strong> Entre silenciosamente, acomode-se sem interromper e retome o conteúdo pelos materiais do Classroom.
+                        </div>
+                        <span class="sit-mais" aria-live="polite">+ Ver detalhes</span>
+                    </div>
+
+                    <div class="situacao-card" role="listitem button" tabindex="0" aria-expanded="false">
+                        <div class="sit-num" aria-hidden="true">03</div>
+                        <h3>Celular em aula</h3>
+                        <p>Quando é permitido usar?</p>
+                        <div class="sit-detail" aria-hidden="true">
+                            <strong>Regra geral (Lei nº 15.100/2025):</strong> Celulares devem permanecer guardados durante a aula, salvo quando autorizado pela professora para atividade pedagógica.<br><br>
+                            <strong>Uso permitido:</strong> Quando explicitamente solicitado para pesquisa, acesso ao Classroom ou uso de ferramenta pedagógica.<br><br>
+                            <strong>Consequência:</strong> Uso indevido implica advertência e registro no diário de ocorrências, conforme Portaria RE/IFRN nº 43/2025.
+                        </div>
+                        <span class="sit-mais" aria-live="polite">+ Ver detalhes</span>
+                    </div>
+
+                    <div class="situacao-card" role="listitem button" tabindex="0" aria-expanded="false">
+                        <div class="sit-num" aria-hidden="true">04</div>
+                        <h3>Esqueci a entrega</h3>
+                        <p>Ainda posso enviar? Qual a penalização?</p>
+                        <div class="sit-detail" aria-hidden="true">
+                            <strong>Prazo:</strong> Entregas após o prazo recebem desconto de 1 ponto por dia de atraso, até o máximo de 3 dias. Após isso, a atividade não é mais aceita.<br><br>
+                            <strong>Comunicação:</strong> Se houver impedimento justificado, comunique por e-mail <em>antes</em> do prazo. Situações excepcionais são avaliadas caso a caso.<br><br>
+                            <strong>Ação:</strong> Envie pelo Google Classroom com a justificativa no campo de comentários.
+                        </div>
+                        <span class="sit-mais" aria-live="polite">+ Ver detalhes</span>
+                    </div>
+
+                    <div class="situacao-card" role="listitem button" tabindex="0" aria-expanded="false">
+                        <div class="sit-num" aria-hidden="true">05</div>
+                        <h3>Tenho uma dúvida</h3>
+                        <p>Qual canal devo usar?</p>
+                        <div class="sit-detail" aria-hidden="true">
+                            <strong>Dúvida rápida sobre conteúdo:</strong> Google Classroom (comentário na atividade ou no feed da turma). Resposta em até 48h.<br><br>
+                            <strong>Dúvida formal (nota, frequência, documentos):</strong> E-mail institucional ou SUAP — para registro oficial.<br><br>
+                            <strong>Urgente presencial:</strong> Fale comigo antes ou após a aula. Para horário específico, consulte Contato.
+                        </div>
+                        <span class="sit-mais" aria-live="polite">+ Ver detalhes</span>
+                    </div>
+
+                    <div class="situacao-card" role="listitem button" tabindex="0" aria-expanded="false">
+                        <div class="sit-num" aria-hidden="true">06</div>
+                        <h3>Discordei de uma nota</h3>
+                        <p>Como solicitar revisão?</p>
+                        <div class="sit-detail" aria-hidden="true">
+                            <strong>Prazo:</strong> O pedido de revisão deve ser feito em até 5 dias úteis após a divulgação da nota.<br><br>
+                            <strong>Procedimento:</strong> Acesse o SUAP e registre o pedido de revisão de avaliação com a justificativa detalhada. O recurso será analisado conforme regulamento IFRN.<br><br>
+                            <strong>Atenção:</strong> Recursos orais não têm validade formal — somente via SUAP.
+                        </div>
+                        <span class="sit-mais" aria-live="polite">+ Ver detalhes</span>
+                    </div>
+
+                </div>
+
+                <!-- Normas institucionais -->
+                <div style="margin-top: 48px;">
+                    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 16px;">Normas Institucionais</h3>
+                    <div class="normas-grid" role="list">
+                        <a href="#" target="_blank" rel="noopener" class="norma-item" role="listitem">
+                            <span class="norma-icon"></span>
+                            <div>
+                                <h4>Lei nº 15.100/2025</h4>
+                                <p>Regulamenta o uso de celulares em ambiente escolar</p>
+                            </div>
+                        </a>
+                        <a href="#" target="_blank" rel="noopener" class="norma-item" role="listitem">
+                            <span class="norma-icon"></span>
+                            <div>
+                                <h4>Portaria RE/IFRN nº 43/2025</h4>
+                                <p>Normas disciplinares do IFRN</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========== CONTATO =========== -->
+        <section id="contato" class="sec-padding" aria-label="Contato e canais oficiais">
+            <div class="container">
+                <div class="section-title mb-30">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+                    <h5 class="fw-bold ms-2 me-3">Canais de Contato</h5>
+                    <p class="text-500 mb-0 d-none d-md-block" style="font-size:14px">E-mail, Classroom, SUAP e atendimento presencial</p>
+                </div>
+
+                <div class="contato-grid" data-aos="fade-up">
+
+                    <a href="mailto:ivana.santos@ifrn.edu.br" class="contato-card" aria-label="E-mail — ivana.santos@ifrn.edu.br">
+                        <div class="c-icon laranja"></div>
+                        <div>
+                            <h3>E-mail Institucional</h3>
+                            <p>ivana.santos@ifrn.edu.br</p>
+                            <span class="sla">Resposta em até 48h úteis</span>
+                            <div class="login-aviso">Para dúvidas não urgentes e comunicações gerais.</div>
+                        </div>
+                    </a>
+
+                    <a href="https://classroom.google.com" target="_blank" rel="noopener" class="contato-card" aria-label="Google Classroom — abre em nova aba">
+                        <div class="c-icon verde"></div>
+                        <div>
+                            <h3>Google Classroom</h3>
+                            <p>Sala Virtual por turma</p>
+                            <span class="sla">Canal principal de aula</span>
+                            <div class="login-aviso">Requer login institucional @escolar.ifrn.edu.br</div>
+                        </div>
+                    </a>
+
+                    <a href="https://suap.ifrn.edu.br" target="_blank" rel="noopener" class="contato-card" aria-label="SUAP — Sistema Unificado, abre em nova aba">
+                        <div class="c-icon laranja"></div>
+                        <div>
+                            <h3>SUAP — IFRN</h3>
+                            <p>Canal oficial: frequência, notas e documentos</p>
+                            <span class="sla">Dados acadêmicos oficiais</span>
+                            <div class="login-aviso">Login institucional necessário</div>
+                        </div>
+                    </a>
+
+                    <div class="contato-card" role="region" aria-label="Atendimento presencial">
+                        <div class="c-icon verde"></div>
+                        <div>
+                            <h3>Atendimento Presencial</h3>
+                            <p>Por agendamento ou antes/após aulas</p>
+                            <span class="sla">IFRN-NCH · Bloco C</span>
+                            <div class="login-aviso">Consulte horários abaixo ou por e-mail.</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="atendimento-box" data-aos="fade-up">
+                    <h3>Horários de Atendimento</h3>
+                    <div class="horario-lista">
+                        <div class="horario-item">
+                            <span class="dia-h">Terça-feira</span>
+                            <span class="hora">09h00 – 12h00 · Sala de Professores, Bloco C</span>
+                        </div>
+                        <div class="horario-item">
+                            <span class="dia-h">Quinta-feira</span>
+                            <span class="hora">10h00 – 12h00 · Sala de Professores, Bloco C</span>
+                        </div>
+                        <div class="horario-item">
+                            <span class="dia-h">Sexta-feira</span>
+                            <span class="hora">12h00 – 13h00 · Antes/Após aulas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================== -->
+    <footer class="iva-footer" role="contentinfo">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand-name">Prof.ª Ivana dos Santos</div>
+                    <div class="brand-desc">Site acadêmico para estudantes de Design Gráfico e Multimídia — IFRN Campus Natal Centro Histórico. Transparência pedagógica e acesso simples ao que você precisa.</div>
+                    <div class="ifrn-badge">
+                        <span>🎓</span>
+                        <span>IFRN — Campus Natal Centro Histórico</span>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Disciplinas</h4>
+                    <ul>
+                        <li><a href="#disciplinas">Design e Comunicação Visual I</a></li>
+                        <li><a href="#disciplinas">Planejamento Visual em Design para Web</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#calendario">Calendário</a></li>
+                        <li><a href="#materiais">Materiais</a></li>
+                        <li><a href="#dinamica">Dinâmica da Aula</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                        <li><a href="/blog">Blog Grafo</a></li>
+                        <li><a href="/sobre">Sobre a Professora</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Canais Oficiais</h4>
+                    <ul>
+                        <li><a href="https://classroom.google.com" target="_blank" rel="noopener">Google Classroom</a></li>
+                        <li><a href="https://suap.ifrn.edu.br" target="_blank" rel="noopener">SUAP — IFRN</a></li>
+                        <li><a href="mailto:ivana.santos@ifrn.edu.br">E-mail Institucional</a></li>
+                        <li><a href="http://lattes.cnpq.br/" target="_blank" rel="noopener">Currículo Lattes</a></li>
+                        <li><a href="/admin">Área Admin</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Prof.ª Ivana dos Santos · IFRN-NCH · Design Gráfico &amp; Multimídia</span>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                    <a href="#inicio">Início</a>
+                    <a href="/blog">Blog Grafo</a>
+                    <a href="/sobre">Sobre</a>
+                    <a href="#contato">Contato</a>
+                    <a href="https://ifrn.edu.br" target="_blank" rel="noopener">IFRN Institucional</a>
+                    <a href="/admin">Admin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <a href="#inicio" class="btn-scroll-top" id="scrollTop" aria-label="Voltar ao topo">↑</a>
+
+    <!-- Libs JS (from template) -->
+    <script>
+    (function(){
+      fetch('/api/cards').then(r=>r.json()).then(cards=>{
+        const container = document.getElementById('hero-cards-inner');
+        if(!container || !Array.isArray(cards)) return;
+        container.innerHTML = cards.map(c=>{
+          const parts = (c.sub||'').split(' · ');
+          const cat = parts[0] || '';
+          const dur = parts[1] || '';
+          return `<div class="article-card">
+            <div class="card-img">
+              <div class="card-img__inner">
+                <img src="assets/imgs/page/${c.img}" alt="${c.title||''}">
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="card-content__body">
+                <div class="card-content__tags">
+                  ${cat ? `<span class="tag-category">${cat}</span>` : ''}
+                  ${dur ? `<span class="tag-time"><span class="tag-time__dot"></span>${dur}</span>` : ''}
+                </div>
+                <h3 class="card-content__title">${c.title||''}</h3>
+                <a href="${c.link||'#'}" class="btn-acesse">Acesse</a>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      }).catch(console.error);
+    })();
+    </script>
+    <script src="assets/js/vendors/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/vendors/swiper-bundle.min.js"></script>
+    <script src="assets/js/vendors/aos.js"></script>
+
+    <script>
+        // ===== AOS Init =====
+        AOS.init({ once: true, duration: 500, offset: 60 });
+
+        // ===== HERO SWIPER =====
+        (async function(){
+            if (typeof Swiper === 'undefined') return;
+            const wrapper = document.getElementById('hero2-wrapper');
+            let slides = [];
+            try {
+                const r = await fetch('/api/slides');
+                slides = await r.json();
+            } catch(e) { slides = []; }
+            if (!slides.length) slides = [
+                {badge:'Combinados',title:'O que a gente acertou junto.',link:'#dinamica',img:'hero-slide-combinados.png'},
+                {badge:'Aulas 2026.1',title:'Parceiro de aula.',link:'#disciplinas',img:'hero-slide-aulas.png'},
+                {badge:'Repertório',title:'Sem repertório, não tem aula de verdade.',link:'#materiais',img:'hero-slide-repertorio.png'},
+                {badge:'Agenda',title:'Nada te pega de surpresa.',link:'#calendario',img:'hero-slide-agenda.png'},
+            ];
+            wrapper.innerHTML = slides.map(s => `
+                <div class="swiper-slide hero2-slide" style="background-image:url('assets/imgs/page/${s.img}')">
+                    <div class="hero2-overlay"></div>
+                    <div class="hero2-content">
+                        <span class="hero2-badge">${s.badge}</span>
+                        <h1>${s.title}</h1>
+                        ${s.link ? `<a href="${s.link}" class="hero2-btn">Acessar <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>` : ''}
+                    </div>
+                </div>`).join('');
+            new Swiper('#hero2-swiper', {
+                loop: true,
+                effect: 'fade',
+                fadeEffect: { crossFade: true },
+                speed: 500,
+                autoplay: { delay: 5500, disableOnInteraction: false },
+                pagination: { el: '#hero2-pagination', clickable: true, bulletActiveClass: 'swiper-pagination-bullet-active' },
+                navigation: { prevEl: '#hero2-prev', nextEl: '#hero2-next' }
+            });
+        })();
+
+        // ===== AGENDA MENSAL v2 =====
+        (function(){
+            const MESES    = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+            const MESES_DE = ['Janeiro De','Fevereiro De','Março De','Abril De','Maio De','Junho De','Julho De','Agosto De','Setembro De','Outubro De','Novembro De','Dezembro De'];
+            const DOWS_PT  = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+            const DOWS  = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+            // Eventos: chave = "YYYY-MM-DD", valor = [{t: tipo, l: label, c: conteúdo da aula}]
+            // Tipos: ini, d1m, d1v, wm, wv, fer, eta
+            // c = conteúdo previsto da aula (apenas para eventos de disciplina)
+            const D1 = [
+              'A01-02 · Alfabetização visual · Apresentação, repertório imagético e fundamentos',
+              'A03-04 · Leitura de imagens: denotação e conotação · Elementos visuais primários',
+              'A05-06 · Sintaxe visual: ponto · Qualidades expressivas e exercícios práticos',
+              'A07-08 · Sintaxe visual: linha · Direção, movimento e expressão',
+              'A09-10 · Sintaxe visual: plano e forma · Relações figura–fundo',
+              'A11-12 · Composição visual: equilíbrio, peso visual e tensão · Prática',
+              'A13-14 · Diagonais sinistra e barroca · Análise de composições clássicas',
+              'A15-16 · Diagonais na publicidade e no design editorial · Exercício aplicado',
+              'A17-18 · Gestalt: proximidade, semelhança e continuidade',
+              'A19-20 · Gestalt: fechamento, pregnância e figura–fundo · Aplicações ao design',
+              'A21-22 · As artes visuais e o design: panorama histórico · Bauhaus e seus legados',
+              'A23-24 · Design brasileiro: identidade visual e cultura · Análise de cartazes',
+              'A25-26 · Introdução ao software vetorial (Inkscape / Illustrator) · Interface',
+              'A27-28 · Edição vetorial: formas, cores básicas e operações booleanas',
+              'A29-30 · Projeto integrador: briefing · Composição com elementos estudados',
+              'A31-32 · Projeto integrador: desenvolvimento e orientação individual',
+              'A33-34 · Projeto integrador: refinamento e ajustes finais',
+              'A35-36 · Apresentação dos projetos – Painel / Plenária'
+            ];
+            const PW = [
+              'A01-02 · Introdução design web · Panorama histórico da web e conceitos, métodos e técnicas',
+              'A03-04 · Princípios de UX/UI: usabilidade, acessibilidade, affordance',
+              'A05-06 · Sistemas de grid: fundamentos e aplicação em layouts',
+              'A07-08 · Grid responsivo · Breakpoints e design adaptativo',
+              'A09-10 · Tipografia para web: hierarquia, legibilidade, tipos web-safe',
+              'A11-12 · Teoria das cores para interfaces digitais · Paletas e contraste',
+              'A13-14 · Psicologia das cores em UI · Acessibilidade visual (WCAG)',
+              'A15-16 · Iconografia e elementos gráficos na interface · SVG',
+              'A17-18 · Wireframe: conceito e ferramentas · Baixa fidelidade',
+              'A19-20 · Wireframe de média e alta fidelidade · Introdução ao Figma',
+              'A21-22 · Figma: componentes, auto layout e estilos',
+              'A23-24 · Prototipagem interativa no Figma · Fluxos de navegação',
+              'A25-26 · Design system: conceito e biblioteca de componentes',
+              'A27-28 · Projeto web: briefing · Pesquisa e benchmarking',
+              'A29-30 · Projeto web: arquitetura da informação e sitemap',
+              'A31-32 · Projeto web: desenvolvimento do wireframe',
+              'A33-34 · Projeto web: design de alta fidelidade',
+              'A35-36 · Projeto web: refinamento visual e revisão de acessibilidade'
+            ];
+            const EV = {
+              '2026-03-10':[{t:'enc',l:'Encontro Pedagógico',items:['Café da manhã','Abertura oficial','Rodas de Conversa','Oficinas temáticas']}],
+              '2026-03-11':[{t:'enc',l:'Encontro Pedagógico',items:['Oficinas práticas','Planejamento cursos/Áreas','Encerramento']}],
+              '2026-03-12':[{t:'ini',l:'Início do semestre',items:['Início das aulas','Integração dos alunos','Novas turmas','Novas disciplinas']}],
+              '2026-03-13':[{t:'d1v',l:'DCV I 14:50',c:D1[0]},{t:'wv',l:'P.Web 16:30',c:PW[0]}],
+              '2026-03-16':[{t:'fer',l:'Carnaval (pf)'}],
+              '2026-03-17':[{t:'fer',l:'Carnaval (pf)'},{t:'d1m',l:'DCV I 10:30',c:D1[0]},{t:'wm',l:'P.Web 08:50',c:PW[0]}],
+              '2026-03-18':[{t:'fer',l:'Qua-Cinzas (pf)'},{t:'wm',l:'P.Web 08:50',c:PW[0]},{t:'wv',l:'P.Web 13:00',c:PW[0]}],
+              '2026-03-20':[{t:'d1v',l:'DCV I 14:50',c:D1[1]},{t:'wv',l:'P.Web 16:30',c:PW[0]}],
+              '2026-03-21':[{t:'fer',l:'Sáb. letivo (rep. Sex)'}],
+              '2026-03-24':[{t:'d1m',l:'DCV I 10:30',c:D1[1]},{t:'wm',l:'P.Web 08:50',c:PW[1]}],
+              '2026-03-25':[{t:'wm',l:'P.Web 08:50',c:PW[1]},{t:'wv',l:'P.Web 13:00',c:PW[1]}],
+              '2026-03-27':[{t:'d1v',l:'DCV I 14:50',c:D1[2]},{t:'wv',l:'P.Web 16:30',c:PW[1]}],
+              '2026-03-31':[{t:'d1m',l:'DCV I 10:30',c:D1[2]},{t:'wm',l:'P.Web 08:50',c:PW[2]}],
+              '2026-04-01':[{t:'wm',l:'P.Web 08:50',c:PW[2]},{t:'wv',l:'P.Web 13:00',c:PW[2]}],
+              '2026-04-02':[{t:'fer',l:'Qui-Santa (pf)'}],
+              '2026-04-03':[{t:'fer',l:'Sex-Santa — sem aula'}],
+              '2026-04-07':[{t:'d1m',l:'DCV I 10:30',c:D1[3]},{t:'wm',l:'P.Web 08:50',c:PW[3]}],
+              '2026-04-08':[{t:'wm',l:'P.Web 08:50',c:PW[3]},{t:'wv',l:'P.Web 13:00',c:PW[3]}],
+              '2026-04-10':[{t:'d1v',l:'DCV I 14:50',c:D1[3]},{t:'wv',l:'P.Web 16:30',c:PW[3]}],
+              '2026-04-14':[{t:'d1m',l:'DCV I 10:30',c:D1[4]},{t:'wm',l:'P.Web 08:50',c:PW[4]}],
+              '2026-04-15':[{t:'wm',l:'P.Web 08:50',c:PW[4]},{t:'wv',l:'P.Web 13:00',c:PW[4]}],
+              '2026-04-17':[{t:'d1v',l:'DCV I 14:50',c:D1[4]},{t:'wv',l:'P.Web 16:30',c:PW[4]}],
+              '2026-04-19':[{t:'fer',l:'Povos Indígenas — sem aula'}],
+              '2026-04-20':[{t:'fer',l:'Ponto facultativo'}],
+              '2026-04-21':[{t:'fer',l:'Tiradentes — sem aula'}],
+              '2026-04-22':[{t:'wv',l:'P.Web 13:00',c:PW[5]}],
+              '2026-04-24':[{t:'d1v',l:'DCV I 14:50',c:D1[5]},{t:'wv',l:'P.Web 16:30',c:PW[5]}],
+              '2026-04-25':[{t:'fer',l:'Sáb. letivo (rep. Ter)'}],
+              '2026-04-28':[{t:'d1m',l:'DCV I 10:30',c:D1[5]},{t:'wm',l:'P.Web 08:50',c:PW[5]}],
+              '2026-04-29':[{t:'wm',l:'P.Web 08:50',c:PW[6]},{t:'wv',l:'P.Web 13:00',c:PW[6]}],
+              '2026-05-01':[{t:'fer',l:'Dia do Trabalho — sem aula'}],
+              '2026-05-05':[{t:'d1m',l:'DCV I 10:30',c:D1[6]},{t:'wm',l:'P.Web 08:50',c:PW[6]}],
+              '2026-05-06':[{t:'wm',l:'P.Web 08:50',c:PW[6]},{t:'wv',l:'P.Web 13:00',c:PW[7]}],
+              '2026-05-08':[{t:'d1v',l:'DCV I 14:50',c:D1[6]},{t:'wv',l:'P.Web 16:30',c:PW[7]}],
+              '2026-05-12':[{t:'d1m',l:'DCV I 10:30',c:D1[7]},{t:'wm',l:'P.Web 08:50',c:PW[7]}],
+              '2026-05-13':[{t:'wm',l:'P.Web 08:50',c:PW[8]},{t:'wv',l:'P.Web 13:00',c:PW[8]}],
+              '2026-05-15':[{t:'d1v',l:'DCV I 14:50',c:D1[7]},{t:'wv',l:'P.Web 16:30',c:PW[8]}],
+              '2026-05-18':[{t:'eta',l:'Fim da Etapa 1'}],
+              '2026-05-19':[{t:'d1m',l:'DCV I 10:30',c:D1[8]},{t:'wm',l:'P.Web 08:50',c:PW[8]},{t:'eta',l:'Início Etapa 2'}],
+              '2026-05-20':[{t:'wm',l:'P.Web 08:50',c:PW[9]},{t:'wv',l:'P.Web 13:00',c:PW[9]}],
+              '2026-05-22':[{t:'d1v',l:'DCV I 14:50',c:D1[8]},{t:'wv',l:'P.Web 16:30',c:PW[9]}],
+              '2026-05-25':[{t:'eta',l:'Prazo: diários Etapa 1'}],
+              '2026-05-26':[{t:'d1m',l:'DCV I 10:30',c:D1[9]},{t:'wm',l:'P.Web 08:50',c:PW[9]}],
+              '2026-05-27':[{t:'wm',l:'P.Web 08:50',c:PW[10]},{t:'wv',l:'P.Web 13:00',c:PW[10]}],
+              '2026-05-29':[{t:'d1v',l:'DCV I 14:50',c:D1[9]},{t:'wv',l:'P.Web 16:30',c:PW[10]}],
+              '2026-06-02':[{t:'d1m',l:'DCV I 10:30',c:D1[10]},{t:'wm',l:'P.Web 08:50',c:PW[10]}],
+              '2026-06-03':[{t:'wm',l:'P.Web 08:50',c:PW[11]},{t:'wv',l:'P.Web 13:00',c:PW[11]}],
+              '2026-06-05':[{t:'d1v',l:'DCV I 14:50',c:D1[10]},{t:'wv',l:'P.Web 16:30',c:PW[11]}],
+              '2026-06-09':[{t:'d1m',l:'DCV I 10:30',c:D1[11]},{t:'wm',l:'P.Web 08:50',c:PW[11]}],
+              '2026-06-10':[{t:'wm',l:'P.Web 08:50',c:PW[12]},{t:'wv',l:'P.Web 13:00',c:PW[12]}],
+              '2026-06-12':[{t:'d1v',l:'DCV I 14:50',c:D1[11]},{t:'wv',l:'P.Web 16:30',c:PW[12]}],
+              '2026-06-16':[{t:'d1m',l:'DCV I 10:30',c:D1[12]},{t:'wm',l:'P.Web 08:50',c:PW[12]}],
+              '2026-06-17':[{t:'wm',l:'P.Web 08:50',c:PW[13]},{t:'wv',l:'P.Web 13:00',c:PW[13]}],
+              '2026-06-19':[{t:'d1v',l:'DCV I 14:50',c:D1[12]},{t:'wv',l:'P.Web 16:30',c:PW[13]}],
+              '2026-06-23':[{t:'d1m',l:'DCV I 10:30',c:D1[13]},{t:'wm',l:'P.Web 08:50',c:PW[13]}],
+              '2026-06-24':[{t:'wm',l:'P.Web 08:50',c:PW[14]},{t:'wv',l:'P.Web 13:00',c:PW[14]}],
+              '2026-06-26':[{t:'d1v',l:'DCV I 14:50',c:D1[13]},{t:'wv',l:'P.Web 16:30',c:PW[14]}],
+              '2026-06-30':[{t:'d1m',l:'DCV I 10:30',c:D1[14]},{t:'wm',l:'P.Web 08:50',c:PW[14]}],
+              '2026-07-01':[{t:'wm',l:'P.Web 08:50',c:PW[15]},{t:'wv',l:'P.Web 13:00',c:PW[15]}],
+              '2026-07-03':[{t:'d1v',l:'DCV I 14:50',c:D1[14]},{t:'wv',l:'P.Web 16:30',c:PW[15]}],
+              '2026-07-07':[{t:'d1m',l:'DCV I 10:30',c:D1[15]},{t:'wm',l:'P.Web 08:50',c:PW[15]}],
+              '2026-07-08':[{t:'wm',l:'P.Web 08:50',c:PW[16]},{t:'wv',l:'P.Web 13:00',c:PW[16]}],
+              '2026-07-10':[{t:'d1v',l:'DCV I 14:50',c:D1[15]},{t:'wv',l:'P.Web 16:30',c:PW[16]}],
+              '2026-07-14':[{t:'d1m',l:'DCV I 10:30',c:D1[16]},{t:'wm',l:'P.Web 08:50',c:PW[16]}],
+              '2026-07-15':[{t:'wm',l:'P.Web 08:50',c:PW[17]},{t:'wv',l:'P.Web 13:00',c:PW[17]}],
+              '2026-07-17':[{t:'d1v',l:'DCV I 14:50',c:D1[16]},{t:'wv',l:'P.Web 16:30',c:PW[17]}],
+              '2026-07-20':[{t:'eta',l:'Fim da Etapa 2'}],
+              '2026-07-21':[{t:'d1m',l:'DCV I 10:30',c:D1[17]},{t:'eta',l:'Provas finais'}],
+              '2026-07-22':[{t:'eta',l:'Provas finais'}],
+              '2026-07-27':[{t:'eta',l:'Prazo: diários Etapa 2'}]
+            };
+
+            // ── Configuração visual por tipo de evento ──
+            const EC = {
+                fer: { c:'#15803D', dc:'#16A34A', badge:'Feriado',
+                       overlay:'rgba(0,80,30,.55)', img:'card-week-fer.png',
+                       t: ev => ev.l,
+                       items: ev => ev.l.toLowerCase().includes('letivo') ? ['Reposição de aula letiva'] :
+                                    ev.l.toLowerCase().includes('sem aula') ? ['Feriado – Sem aula'] : ['Ponto facultativo'] },
+                enc: { c:'#0E7490', dc:'#0891B2', badge:'Planejamento',
+                       overlay:'rgba(8,91,178,.45)', img:'card-week-fer.png',
+                       t: () => 'Encontro Político Pedagógico 2026.1',
+                       items: ev => ev.items || ['Sem aula neste dia'] },
+                ini: { c:'#C2410C', dc:'#F97316', badge:'Semestre 2026.1',
+                       overlay:'rgba(180,90,0,.45)', img:'card-week-fer.png',
+                       t: () => 'Início do semestre',
+                       items: ev => ev.items || ['Início das aulas', 'Integração dos alunos', 'Novas disciplinas'] },
+                eta: { c:'#DC2626', dc:'#EF4444', badge:'Prazo',
+                       overlay:'rgba(180,0,0,.55)', img:'bg-home1-sec5.png',
+                       t: ev => ev.l,
+                       items: () => ['Prazo institucional'] },
+                d1m: { c:'#1D4ED8', dc:'#3B82F6', badge:'Aula Expositiva',
+                       overlay:'rgba(10,10,40,.50)', img:'card-week-d1.png',
+                       turma:'1º Multimídia', turmaColor:'#EC4899',
+                       t: ev => ev.c ? ev.c.split(' · ')[1] || 'DCV I' : 'DCV I',
+                       items: ev => ev.c ? [ev.c.split(' · ').slice(2).join(' · ')].filter(Boolean) : [] },
+                d1v: { c:'#1D4ED8', dc:'#8B5CF6', badge:'Aula Expositiva',
+                       overlay:'rgba(10,10,40,.50)', img:'card-week-d1.png',
+                       turma:'1º Multimídia', turmaColor:'#EC4899',
+                       t: ev => ev.c ? ev.c.split(' · ')[1] || 'DCV I' : 'DCV I',
+                       items: ev => ev.c ? [ev.c.split(' · ').slice(2).join(' · ')].filter(Boolean) : [] },
+                wm:  { c:'#3730A3', dc:'#6366F1', badge:'Aula Expositiva',
+                       overlay:'rgba(10,10,40,.50)', img:'card-week-pw.png',
+                       turma:'4º Multimídia', turmaColor:'#8B5CF6',
+                       t: ev => ev.c ? ev.c.split(' · ')[1] || 'Plan.Web' : 'Plan.Web',
+                       items: ev => ev.c ? [ev.c.split(' · ').slice(2).join(' · ')].filter(Boolean) : [] },
+                wv:  { c:'#3730A3', dc:'#6366F1', badge:'Aula Expositiva',
+                       overlay:'rgba(10,10,40,.50)', img:'card-week-pw.png',
+                       turma:'4º Multimídia', turmaColor:'#8B5CF6',
+                       t: ev => ev.c ? ev.c.split(' · ')[1] || 'Plan.Web' : 'Plan.Web',
+                       items: ev => ev.c ? [ev.c.split(' · ').slice(2).join(' · ')].filter(Boolean) : [] }
+            };
+            const PRIO_FULL   = ['enc','ini','eta','fer','d1m','d1v','wm','wv'];
+            const PRIO_PF_LOW = ['enc','ini','eta','d1m','d1v','wm','wv','fer'];
+            function primary(evts){
+                const hasPf    = evts.some(e => e.t==='fer' && e.l.includes('(pf)'));
+                const hasClass = evts.some(e => ['d1m','d1v','wm','wv'].includes(e.t));
+                const prio = (hasPf && hasClass) ? PRIO_PF_LOW : PRIO_FULL;
+                return prio.reduce((best,t) => best || evts.find(e => e.t===t), null) || evts[0];
+            }
+
+            const TODAY  = new Date();
+            const MONTHS = [2,3,4,5,6]; // março–julho (0-indexed)
+            let curIdx   = 0;
+
+            function pad(n){ return String(n).padStart(2,'0'); }
+            function key(y,m,d){ return y+'-'+pad(m+1)+'-'+pad(d); }
+
+            // ── Semana Atual ──
+            function renderSemana(){
+                const row = document.getElementById('cal2-week-row');
+                if (!row) return;
+                row.innerHTML = '<p style="color:#9CA3AF;font-size:13px;padding:12px 0">Carregando…</p>';
+                fetch('/api/semana')
+                    .then(r => r.json())
+                    .then(cards => {
+                        row.innerHTML = '';
+                        if (!cards.length) {
+                            row.innerHTML = '<p style="color:#9CA3AF;font-size:13px;padding:12px 0">Sem eventos nesta semana.</p>';
+                            return;
+                        }
+                        cards.forEach(c => {
+                            const el = document.createElement('div');
+                            el.className = 'article-card';
+                            el.innerHTML =
+                                '<div class="card-img">'
+                                + '<div class="card-img__inner">'
+                                + (c.img ? '<img src="assets/imgs/page/'+c.img+'" alt="'+c.titulo+'">' : '')
+                                + '</div>'
+                                + '<div class="card-img__day"><div class="day-box">'
+                                + '<span class="day-box__number">'+c.dia+'</span>'
+                                + '<span class="day-box__week">'+c.dia_semana+'</span>'
+                                + '</div></div>'
+                                + '</div>'
+                                + '<div class="card-content">'
+                                + '<div class="card-content__body">'
+                                + '<div class="card-content__tags">'
+                                + '<span class="tag-category">'+c.categoria+'</span>'
+                                + '<span class="tag-time"><span class="tag-time__dot"></span>'+c.duracao+'</span>'
+                                + '</div>'
+                                + '<h3 class="card-content__title">'+c.titulo+'</h3>'
+                                + '<a href="'+(c.btn_url||'#')+'" class="btn-acesse">Acesse</a>'
+                                + '</div>'
+                                + '<div class="card-content__stats">'
+                                + '<div class="stat"><svg viewBox="0 0 16 16" fill="none"><path d="M2 2.5C2 1.67 2.67 1 3.5 1h9C13.33 1 14 1.67 14 2.5v7c0 .83-.67 1.5-1.5 1.5H5l-3 3V2.5z" stroke="#626568" stroke-width="1.2" stroke-linejoin="round"/></svg>'+c.comentarios+'</div>'
+                                + '<div class="stat"><svg viewBox="0 0 16 16" fill="none"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z" stroke="#626568" stroke-width="1.2"/><circle cx="8" cy="8" r="2" stroke="#626568" stroke-width="1.2"/></svg>'+c.leituras+'</div>'
+                                + '</div>'
+                                + '</div>';
+                            row.appendChild(el);
+                        });
+                    })
+                    .catch(() => {
+                        row.innerHTML = '<p style="color:#9CA3AF;font-size:13px;padding:12px 0">Erro ao carregar eventos.</p>';
+                    });
+            }
+
+            // ── Grade mensal ──
+            function renderGrid(monthIdx){
+                const m = MONTHS[monthIdx];
+                const y = 2026;
+                const grid = document.getElementById('cal2-grid');
+                if (!grid) return;
+                grid.innerHTML =
+                    '<div class="cal2-cdow">Dom</div><div class="cal2-cdow">Seg</div><div class="cal2-cdow">Ter</div>'
+                    +'<div class="cal2-cdow">Qua</div><div class="cal2-cdow">Qui</div><div class="cal2-cdow">Sex</div>'
+                    +'<div class="cal2-cdow">Sáb</div>';
+
+                const firstDay    = new Date(y, m, 1).getDay();
+                const daysInMonth = new Date(y, m+1, 0).getDate();
+                const isCurMonth  = (TODAY.getFullYear()===y && TODAY.getMonth()===m);
+
+                for (let i = 0; i < firstDay; i++){
+                    const e = document.createElement('div');
+                    e.className = 'cal2-cell ce';
+                    grid.appendChild(e);
+                }
+                for (let d = 1; d <= daysInMonth; d++){
+                    const cell = document.createElement('div');
+                    const isToday = isCurMonth && TODAY.getDate()===d;
+                    const k = key(y, m, d);
+                    const evts = EV[k];
+                    let cls = 'cal2-cell' + (isToday ? ' ct' : '');
+                    if (evts && evts.length){
+                        const pev = primary(evts);
+                        const cfg = EC[pev.t] || EC.fer;
+                        cls += ' ch';
+                        cell.className = cls;
+                        cell.style.cssText = '--ec:'+cfg.c+';border-left-color:'+cfg.c;
+                        const gridDesc = cfg.items ? (cfg.items(pev)[0] || '') : '';
+                        cell.innerHTML =
+                            '<div class="cn">'+d+'</div>'
+                            +'<div class="cv">'+cfg.t(pev)+'</div>'
+                            +'<div class="cd">'+gridDesc+'</div>';
+                    } else {
+                        cell.className = cls;
+                        cell.innerHTML = '<div class="cn">'+d+'</div>';
+                    }
+                    grid.appendChild(cell);
+                }
+            }
+
+            // ── Labels e botões de nav ──
+            function updateLabels(idx){
+                const m = MONTHS[idx];
+                const y = 2026;
+                const nav = document.getElementById('cal2-month-nav');
+                const lbl = document.getElementById('cal2-month-label');
+                if (nav) nav.textContent = MESES[m]+' '+y;
+                if (lbl) lbl.textContent = MESES_DE[m]+' '+y;
+                const bp = document.getElementById('cal2-prev');
+                const bn = document.getElementById('cal2-next');
+                if (bp) bp.disabled = idx === 0;
+                if (bn) bn.disabled = idx === MONTHS.length-1;
+            }
+
+            function render(idx){
+                updateLabels(idx);
+                renderGrid(idx);
+            }
+
+            render(curIdx);
+            renderSemana();
+
+            // ── Aulas Previstas por disciplina ──
+            (function(){
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                const D1_TOT = 40; // 40 aulas previstas por turno (TIN.1247 · 2026.1)
+                const pwTypes = ['wm','wv'];
+                let d1mCum=0, d1vCum=0, pwTot=0, pwCum=0;
+                Object.entries(EV).forEach(([k,evts]) => {
+                    const dt = new Date(k+'T00:00:00');
+                    const past = dt < today;
+                    evts.forEach(ev => {
+                        if (ev.t === 'd1m' && past) d1mCum+=2;
+                        if (ev.t === 'd1v' && past) d1vCum+=2;
+                        if (pwTypes.includes(ev.t)) { pwTot+=2; if(past) pwCum+=2; }
+                    });
+                });
+                function setEl(id, val){ const e=document.getElementById(id); if(e) e.textContent=val; }
+                function fill(idTotal, idCum, idFalt, tot, cum){
+                    setEl(idTotal, tot); setEl(idCum, cum); setEl(idFalt, tot-cum);
+                }
+                // DCV I — separado por turno
+                setEl('disc-aulas-d1m-cum',  d1mCum);
+                setEl('disc-aulas-d1m-falt', D1_TOT - d1mCum);
+                setEl('disc-aulas-d1v-cum',  d1vCum);
+                setEl('disc-aulas-d1v-falt', D1_TOT - d1vCum);
+                // Planejamento Visual em Design para Web
+                fill('disc-aulas-pw-total','disc-aulas-pw-cum','disc-aulas-pw-falt', pwTot, pwCum);
+            })();
+
+            const bp = document.getElementById('cal2-prev');
+            const bn = document.getElementById('cal2-next');
+            if (bp) bp.addEventListener('click', ()=>{ if(curIdx>0){ curIdx--; render(curIdx); } });
+            if (bn) bn.addEventListener('click', ()=>{ if(curIdx<MONTHS.length-1){ curIdx++; render(curIdx); } });
+        })();
+
+        // ===== Calendar Tabs =====
+        document.querySelectorAll('.cal-tab').forEach((tab, i) => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.cal-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                document.querySelectorAll('.cal-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                const panelId = tab.getAttribute('aria-controls');
+                document.getElementById(panelId).classList.add('active');
+                AOS.refresh();
+            });
+        });
+
+        // ===== Materials Tabs =====
+        document.querySelectorAll('.mat-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.mat-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                document.querySelectorAll('.mat-panel').forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+                AOS.refresh();
+            });
+        });
+
+        // ===== Situation Cards (expandable) =====
+        document.querySelectorAll('.situacao-card').forEach(card => {
+            function toggle() {
+                const isOpen = card.classList.toggle('open');
+                const detail = card.querySelector('.sit-detail');
+                const mais   = card.querySelector('.sit-mais');
+                detail.setAttribute('aria-hidden', !isOpen);
+                mais.textContent = isOpen ? '− Fechar' : '+ Ver detalhes';
+                card.setAttribute('aria-expanded', isOpen);
+            }
+            card.addEventListener('click', toggle);
+            card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        });
+
+        // ===== Mobile Menu =====
+        (function() {
+            const hamburger = document.getElementById('hamburger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const overlay    = document.getElementById('mobile-overlay');
+            if (!hamburger || !mobileMenu) return;
+
+            function openMenu() {
+                mobileMenu.classList.add('open');
+                overlay && overlay.classList.add('open');
+                hamburger.setAttribute('aria-expanded', 'true');
+                mobileMenu.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeMenu() {
+                mobileMenu.classList.remove('open');
+                overlay && overlay.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                mobileMenu.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            hamburger.addEventListener('click', () => {
+                mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+            });
+            overlay && overlay.addEventListener('click', closeMenu);
+            mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+        })();
+
+        // ===== Scroll Top =====
+        const scrollBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            scrollBtn.classList.toggle('visible', window.scrollY > 400);
+        });
+
+        // ===== Active nav on scroll =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.iva-nav > li');
+        window.addEventListener('scroll', () => {
+            let fromTop = window.scrollY + 100;
+            sections.forEach(section => {
+                if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+                    navLinks.forEach(li => li.classList.remove('active'));
+                    const id = section.getAttribute('id');
+                    const link = document.querySelector(`.iva-nav a[href="#${id}"]`);
+                    if (link) link.parentElement.classList.add('active');
+                }
+            });
+        }, { passive: true });
+
+        // ===== como-grid responsive =====
+        (function() {
+            const grid = document.querySelector('.como-grid');
+            if (!grid) return;
+            function update() {
+                grid.style.gridTemplateColumns = window.innerWidth < 700 ? '1fr' : 'repeat(3, 1fr)';
+            }
+            update();
+            window.addEventListener('resize', update);
+        })();
+    </script>
+
+    <script>
+    // ── Comunicados ──────────────────────────────────────────────────────
+    (function() {
+        const TIPO_LABEL = {
+            'boas-vindas': 'Boas-vindas',
+            'aviso':       'Aviso',
+            'classroom':   'Classroom',
+            'video':       'Vídeo',
+            'tutorial':    'Tutorial',
+        };
+        fetch('/api/avisos')
+            .then(r => r.json())
+            .then(avisos => {
+                if (!avisos || avisos.length === 0) return;
+                const sec  = document.getElementById('comunicados');
+                const grid = document.getElementById('com-grid');
+                avisos.forEach(a => {
+                    const card = document.createElement('div');
+                    card.className = 'com-card';
+                    const label = TIPO_LABEL[a.tipo] || a.tipo;
+                    let html = `<span class="com-tipo ${a.tipo}">${label}</span>`;
+                    html += `<h3>${a.titulo}</h3>`;
+                    if (a.corpo) html += `<p>${a.corpo}</p>`;
+                    if (a.codigo) {
+                        html += `<div class="com-codigo">
+                            <div>
+                                <div class="com-codigo-label">Código do Classroom</div>
+                                <div class="com-codigo-valor">${a.codigo}</div>
+                            </div>
+                            <button class="com-copiar" onclick="navigator.clipboard.writeText('${a.codigo}').then(()=>{this.textContent='Copiado!';setTimeout(()=>this.textContent='Copiar',1800)})">Copiar</button>
+                        </div>`;
+                    }
+                    if (a.link_url || a.link2_url) {
+                        html += '<div class="com-links">';
+                        if (a.link_url)  html += `<a href="${a.link_url}"  target="_blank" rel="noopener" class="btn btn-dark btn-sm">${a.link_texto  || a.link_url}</a>`;
+                        if (a.link2_url) html += `<a href="${a.link2_url}" target="_blank" rel="noopener" class="btn bg-100 text-900 btn-sm">${a.link2_texto || a.link2_url}</a>`;
+                        html += '</div>';
+                    }
+                    card.innerHTML = html;
+                    grid.appendChild(card);
+                });
+                sec.classList.add('tem-items');
+            });
+    })();
+    </script>
+</body>
+
+</html>

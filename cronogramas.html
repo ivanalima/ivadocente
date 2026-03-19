@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Cronogramas 2026.1 — Prof.ª Ivana Lima · IFRN NCH</title>
+    <meta name="description" content="Planejamento completo das disciplinas de Design e Comunicação Visual I e Planejamento Visual em Design para Web — semestre 2026.1.">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/template/logo/favicon.svg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/vendors/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+    <link rel="stylesheet" href="assets/css/vendors/aos.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <style>
+        :root {
+            --laranja:         #D94F00;
+            --verde:           #0e0e0f;
+            --verde-esc:       #1a1b1c;
+            --fonte-principal: 'Geist', sans-serif;
+            --cinza-cl:        var(--tc-neutral-100);
+            --cinza-md:        var(--tc-neutral-200);
+            --texto:           var(--tc-neutral-900);
+            --texto-sec:       var(--tc-neutral-500);
+
+            /* turma colours */
+            --mat-color:       #2d6e2d;
+            --mat-bg:          #eef6ee;
+            --mat-border:      #b8d9b8;
+            --vesp-color:      #185fa5;
+            --vesp-bg:         #e8f2fd;
+            --vesp-border:     #b5d4f4;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html  { scroll-behavior: smooth; }
+        body  { font-family: var(--fonte-principal); color: var(--texto); background: #fff; }
+
+        /* ── PAGE HERO ── */
+        .crono-hero {
+            padding: 56px 0 40px;
+            border-bottom: 1px solid var(--tc-neutral-200);
+        }
+        .crono-eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--tc-neutral-400);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .crono-eyebrow::after {
+            content: '';
+            flex: 1;
+            max-width: 48px;
+            height: 1px;
+            background: var(--tc-neutral-200);
+        }
+        .crono-hero h1 {
+            font-size: clamp(26px, 4vw, 42px);
+            font-weight: 800;
+            letter-spacing: -.025em;
+            line-height: 1.1;
+            color: var(--tc-neutral-900);
+            margin-bottom: 12px;
+        }
+        .crono-hero h1 em {
+            font-style: normal;
+            color: var(--laranja);
+        }
+        .crono-hero p {
+            font-size: 14px;
+            color: var(--tc-neutral-500);
+            line-height: 1.7;
+            max-width: 540px;
+        }
+
+        /* ── DISCIPLINE GROUP ── */
+        .crono-group {
+            padding: 48px 0;
+            border-bottom: 1px solid var(--tc-neutral-200);
+        }
+        .crono-group:last-of-type { border-bottom: none; }
+
+        .crono-group-header {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .crono-group-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--tc-neutral-400);
+        }
+        .crono-group-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--tc-neutral-900);
+        }
+        .crono-group-code {
+            font-size: 12px;
+            color: var(--tc-neutral-400);
+            background: var(--tc-neutral-100);
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .crono-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        /* ── TURMA CARD ── */
+        .turma-card {
+            border: 1px solid var(--tc-neutral-200);
+            border-radius: 14px;
+            background: #fff;
+            text-decoration: none;
+            color: var(--tc-neutral-900);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform .17s ease, box-shadow .17s ease;
+        }
+        .turma-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 32px rgba(0,0,0,.08);
+        }
+
+        .card-band {
+            height: 4px;
+            width: 100%;
+        }
+        .turma-card.mat .card-band { background: var(--mat-color); }
+        .turma-card.vesp .card-band { background: var(--vesp-color); }
+
+        .card-body {
+            padding: 22px 22px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-turno {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .turma-card.mat  .card-turno { color: var(--mat-color); }
+        .turma-card.vesp .card-turno { color: var(--vesp-color); }
+
+        .turno-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .turma-card.mat  .turno-dot { background: var(--mat-color); }
+        .turma-card.vesp .turno-dot { background: var(--vesp-color); }
+
+        .card-title {
+            font-size: clamp(16px, 2.5vw, 20px);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 18px;
+            color: var(--tc-neutral-900);
+        }
+        .card-title small {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--tc-neutral-400);
+            margin-top: 3px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .meta-item {
+            background: var(--tc-neutral-100);
+            border-radius: 8px;
+            padding: 9px 11px;
+        }
+        .meta-label {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--tc-neutral-400);
+            margin-bottom: 3px;
+        }
+        .meta-val {
+            font-size: 12px;
+            color: var(--tc-neutral-900);
+            line-height: 1.35;
+            font-weight: 500;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 18px;
+        }
+        .ctag {
+            font-size: 10px;
+            font-weight: 500;
+            padding: 3px 9px;
+            border-radius: 20px;
+            border: 1px solid var(--tc-neutral-200);
+            color: var(--tc-neutral-500);
+        }
+
+        .card-cta {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: background .15s;
+            text-decoration: none;
+        }
+        .turma-card.mat  .card-cta { background: var(--mat-bg);  color: var(--mat-color); }
+        .turma-card.vesp .card-cta { background: var(--vesp-bg); color: var(--vesp-color); }
+        .turma-card.mat:hover  .card-cta { background: #c5e0c5; }
+        .turma-card.vesp:hover .card-cta { background: #c5dcf5; }
+
+        .card-cta.disabled {
+            opacity: .45;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        /* ── INFO STRIP ── */
+        .crono-info {
+            padding: 28px 0;
+            border-top: 1px solid var(--tc-neutral-200);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 32px;
+        }
+        .crono-info-item {
+            font-size: 12px;
+            color: var(--tc-neutral-500);
+            line-height: 1.5;
+        }
+        .crono-info-item strong {
+            display: block;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--tc-neutral-400);
+            margin-bottom: 1px;
+        }
+        .crono-info-sep {
+            width: 1px;
+            height: 28px;
+            background: var(--tc-neutral-200);
+            flex-shrink: 0;
+        }
+
+        /* ── NAVBAR overrides for sub-pages ── */
+        @media(max-width:600px) {
+            .crono-hero h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar (idêntico ao site principal) -->
+    <div class="navbar">
+        <a href="/" class="navbar-brand" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+            <img src="assets/imgs/page/logo-iva.jpeg" alt="Logo IVA" style="width:42px;height:42px;border-radius:8px;object-fit:cover;display:block;flex-shrink:0">
+        </a>
+
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link fw-medium" href="/sobre">Sobre</a></li>
+            <li class="nav-item"><a class="nav-link fw-medium" href="/#disciplinas">Disciplinas</a></li>
+            <li class="nav-item"><a class="nav-link fw-medium" href="/#calendario">Agenda</a></li>
+            <li class="nav-item"><a class="nav-link fw-medium" href="/#materiais">Repertório</a></li>
+            <li class="nav-item">
+                <a class="nav-link fw-medium active" href="/cronogramas" style="color:var(--laranja);font-weight:700">Cronogramas</a>
+            </li>
+        </ul>
+
+        <div class="group-btn-right">
+            <button aria-label="Alternar tema" id="theme-toggle" style="background:none;border:none;cursor:pointer;padding:8px;display:flex;align-items:center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
+        </div>
+
+        <button id="hamburger-btn" class="hamburger-btn" aria-label="Abrir menu" aria-expanded="false">
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+            <span class="ham-line"></span>
+        </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu" aria-hidden="true" role="dialog" aria-label="Menu de navegação">
+        <nav class="mobile-nav">
+            <a href="/sobre">Sobre</a>
+            <a href="/#disciplinas">Disciplinas</a>
+            <a href="/#calendario">Agenda</a>
+            <a href="/#materiais">Repertório</a>
+            <a href="/cronogramas" style="color:var(--laranja);font-weight:700">Cronogramas</a>
+        </nav>
+    </div>
+    <div id="mobile-overlay" class="mobile-overlay"></div>
+
+    <main style="padding-bottom:60px">
+        <div class="container">
+
+            <!-- Hero -->
+            <div class="crono-hero">
+                <div class="crono-eyebrow">Semestre 2026.1</div>
+                <h1>Suas aulas,<br><em>seus cronogramas.</em></h1>
+                <p>Acesse o planejamento completo de cada disciplina — conteúdos, datas, avaliações e sábados letivos — para a sua turma.</p>
+            </div>
+
+            <!-- DCV I -->
+            <div class="crono-group">
+                <div class="crono-group-header">
+                    <span class="crono-group-label">1º Multimídia</span>
+                    <span class="crono-group-title">Design e Comunicação Visual I</span>
+                    <span class="crono-group-code">TIN.1247 · 30h / 40 Aulas</span>
+                </div>
+
+                <div class="crono-cards-grid">
+                    <!-- DCV I Matutino -->
+                    <a class="turma-card mat" href="/cronogramas/dcv1-matutino" target="_blank" rel="noopener">
+                        <div class="card-band"></div>
+                        <div class="card-body">
+                            <div class="card-turno"><div class="turno-dot"></div>Matutino</div>
+                            <div class="card-title">
+                                1_Mult_M
+                                <small>Turma da manhã</small>
+                            </div>
+                            <div class="meta-grid">
+                                <div class="meta-item">
+                                    <div class="meta-label">Horário</div>
+                                    <div class="meta-val">Terças-feiras<br>10h30 – 12h00</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Diário SUAP</div>
+                                    <div class="meta-val">155159</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Alunos</div>
+                                    <div class="meta-val">40 estudantes</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Laboratório</div>
+                                    <div class="meta-val">LabInf53 / LabDes</div>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="ctag">40 aulas</span>
+                                <span class="ctag">20 encontros</span>
+                                <span class="ctag">Ciclo A/B</span>
+                                <span class="ctag">3 pilares</span>
+                            </div>
+                            <div class="card-cta">
+                                <span>Abrir cronograma</span>
+                                <span>↗</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- DCV I Vespertino -->
+                    <a class="turma-card vesp" href="/cronogramas/dcv1-vespertino" target="_blank" rel="noopener">
+                        <div class="card-band"></div>
+                        <div class="card-body">
+                            <div class="card-turno"><div class="turno-dot"></div>Vespertino</div>
+                            <div class="card-title">
+                                1_Mult_V
+                                <small>Turma da tarde</small>
+                            </div>
+                            <div class="meta-grid">
+                                <div class="meta-item">
+                                    <div class="meta-label">Horário</div>
+                                    <div class="meta-val">Sextas-feiras<br>14h50 – 16h20</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Diário SUAP</div>
+                                    <div class="meta-val">155215</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Alunos</div>
+                                    <div class="meta-val">39 estudantes</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Laboratório</div>
+                                    <div class="meta-val">LabInf53 / LabDes</div>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="ctag">40 aulas</span>
+                                <span class="ctag">20 encontros</span>
+                                <span class="ctag">Ciclo A/B</span>
+                                <span class="ctag">3 pilares</span>
+                            </div>
+                            <div class="card-cta">
+                                <span>Abrir cronograma</span>
+                                <span>↗</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Plan.Web -->
+            <div class="crono-group">
+                <div class="crono-group-header">
+                    <span class="crono-group-label">4º Multimídia</span>
+                    <span class="crono-group-title">Planejamento Visual em Design para Web</span>
+                    <span class="crono-group-code">TIN.0404 · 60h / 80 Aulas</span>
+                </div>
+
+                <div class="crono-cards-grid">
+                    <!-- Plan.Web Matutino -->
+                    <a class="turma-card mat" href="/cronogramas/planweb-matutino" target="_blank" rel="noopener">
+                        <div class="card-band"></div>
+                        <div class="card-body">
+                            <div class="card-turno"><div class="turno-dot"></div>Matutino</div>
+                            <div class="card-title">
+                                4_Mult_M
+                                <small>Turma da manhã</small>
+                            </div>
+                            <div class="meta-grid">
+                                <div class="meta-item">
+                                    <div class="meta-label">Horário</div>
+                                    <div class="meta-val">Ter + Qua<br>08h50 – 10h20</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Diário SUAP</div>
+                                    <div class="meta-val">155201</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Alunos</div>
+                                    <div class="meta-val">35 estudantes</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Laboratório</div>
+                                    <div class="meta-val">SL84</div>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="ctag">80 aulas</span>
+                                <span class="ctag">20 semanas</span>
+                                <span class="ctag">Projeto + IA</span>
+                            </div>
+                            <div class="card-cta">
+                                <span>Abrir cronograma</span>
+                                <span>↗</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Plan.Web Vespertino -->
+                    <a class="turma-card vesp" href="/cronogramas/planweb-vespertino" target="_blank" rel="noopener">
+                        <div class="card-band"></div>
+                        <div class="card-body">
+                            <div class="card-turno"><div class="turno-dot"></div>Vespertino</div>
+                            <div class="card-title">
+                                4_Mult_V
+                                <small>Turma da tarde</small>
+                            </div>
+                            <div class="meta-grid">
+                                <div class="meta-item">
+                                    <div class="meta-label">Horário</div>
+                                    <div class="meta-val">Qua + Sex<br>13h00 / 16h30</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Diário SUAP</div>
+                                    <div class="meta-val">155257</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Alunos</div>
+                                    <div class="meta-val">22 estudantes</div>
+                                </div>
+                                <div class="meta-item">
+                                    <div class="meta-label">Laboratório</div>
+                                    <div class="meta-val">LabInf53</div>
+                                </div>
+                            </div>
+                            <div class="card-tags">
+                                <span class="ctag">80 aulas</span>
+                                <span class="ctag">20 semanas</span>
+                                <span class="ctag">Projeto + IA</span>
+                            </div>
+                            <div class="card-cta">
+                                <span>Abrir cronograma</span>
+                                <span>↗</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Info strip -->
+            <div class="crono-info">
+                <div class="crono-info-item"><strong>Professora</strong>Prof.ª Ivana Lima</div>
+                <div class="crono-info-sep"></div>
+                <div class="crono-info-item"><strong>E-mail institucional</strong>ivana.lima@ifrn.edu.br</div>
+                <div class="crono-info-sep"></div>
+                <div class="crono-info-item"><strong>Semestre</strong>12/03 – 22/07/2026</div>
+                <div class="crono-info-sep"></div>
+                <div class="crono-info-item"><strong>SUAP</strong>suap.ifrn.edu.br</div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="assets/js/vendors/jquery-3.7.1.min.js"></script>
+    <script>
+        // Hamburger menu (mesmo comportamento do index)
+        const btn  = document.getElementById('hamburger-btn');
+        const menu = document.getElementById('mobile-menu');
+        const ov   = document.getElementById('mobile-overlay');
+        if (btn && menu && ov) {
+            const toggle = open => {
+                menu.classList.toggle('open', open);
+                ov.classList.toggle('open', open);
+                btn.setAttribute('aria-expanded', open);
+                menu.setAttribute('aria-hidden', !open);
+                document.body.style.overflow = open ? 'hidden' : '';
+            };
+            btn.addEventListener('click', () => toggle(!menu.classList.contains('open')));
+            ov.addEventListener('click', () => toggle(false));
+        }
+    </script>
+</body>
+</html>

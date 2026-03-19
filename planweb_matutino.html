@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlanWeb 2026.1 — Matutino</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;font-size:13px;color:#1a1a1a;background:#f5f5f3;padding:0.75rem}
+.card{background:#fff;border-radius:12px;border:0.5px solid #ddd;overflow:hidden;max-width:960px;margin:0 auto}
+.header{padding:1rem 1rem 0.5rem}
+.title{font-size:clamp(13px,3vw,15px);font-weight:500;margin-bottom:3px;line-height:1.3}
+.sub{font-size:clamp(10px,2.5vw,11px);color:#666;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;padding:0.75rem 1rem}
+.stat{background:#f5f5f3;border-radius:8px;padding:6px 10px;font-size:10px;color:#666;line-height:1.3}
+.stat b{display:block;font-size:14px;font-weight:500;color:#1a1a1a}
+.cycle-note{margin:0 1rem 0.75rem;padding:10px 14px;background:#f0f6ff;border-radius:10px;border:0.5px solid #c8dff5;font-size:11px;color:#185fa5;line-height:1.6}
+.cycle-note strong{font-weight:500}
+.legend{display:flex;gap:8px;padding:0 1rem 0.5rem;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:4px;font-size:10px;color:#666}
+.dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.filter-row{display:flex;gap:8px;padding:0 1rem 0.5rem;align-items:center;flex-wrap:wrap}
+.filter-row span{font-size:11px;color:#666}
+select{font-size:11px;padding:4px 8px;border-radius:8px;border:0.5px solid #ccc;background:#fff;color:#1a1a1a}
+
+/* SEMANA BLOCK */
+.semana-block{margin:0 1rem 10px;border:0.5px solid #e0e0e0;border-radius:10px;overflow:hidden}
+.semana-header{display:flex;align-items:center;gap:8px;padding:5px 10px;background:#f5f5f3;border-bottom:0.5px solid #e0e0e0;font-size:10px;font-weight:500;color:#888;letter-spacing:.4px;flex-wrap:wrap}
+.semana-header .etb{margin-left:auto}
+.estuda-nota{font-size:9px;font-weight:400;color:#aaa;font-style:italic}
+
+/* ENCONTRO ROW */
+.enc-row{display:grid;grid-template-columns:62px 96px 1fr 118px;gap:0;border-bottom:0.5px solid #f0f0f0}
+.enc-row:last-child{border-bottom:none}
+.enc-row:hover{background:#fafafa}
+.enc-tipo{padding:10px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-right:0.5px solid #f0f0f0}
+.enc-data{padding:10px 8px;display:flex;flex-direction:column;gap:3px;justify-content:flex-start;border-right:0.5px solid #f0f0f0;font-size:11px;font-weight:500}
+.enc-conteudo{padding:10px 10px;font-size:12px;line-height:1.5;color:#1a1a1a;border-right:0.5px solid #f0f0f0}
+.enc-av{padding:10px 8px;display:flex;align-items:flex-start}
+
+/* Row tints */
+.enc-row.t-row .enc-tipo{background:#f6fbff}
+.enc-row.a-row .enc-tipo{background:#fffcf4}
+.enc-row.e-row .enc-tipo{background:#f9f8ff}
+.enc-row.proj-row .enc-tipo{background:#f5fbf0}
+.enc-row.banca-row .enc-tipo{background:#fff8f5}
+.enc-row.orient-row .enc-tipo{background:#f8f8f6}
+.enc-row.prova-row .enc-tipo{background:#fff5f5}
+
+/* Pills */
+.tipo-pill{font-size:9px;font-weight:500;padding:2px 7px;border-radius:8px;white-space:nowrap}
+.tipo-t{background:#e6f1fb;color:#185fa5}
+.tipo-a{background:#faeeda;color:#854f0b}
+.tipo-e{background:#eeedfe;color:#3c3489}
+.tipo-proj{background:#eaf3de;color:#3b6d11}
+.tipo-banca{background:#faece7;color:#993c1d}
+.tipo-orient{background:#f1efe8;color:#5f5e5a}
+.tipo-prova{background:#fcebeb;color:#a32d2d}
+.aula-num{font-size:10px;color:#bbb;font-weight:400}
+
+/* Markers */
+.etapa-div{margin:6px 1rem;padding:5px 10px;background:#f0f6ff;border-radius:8px;font-size:10px;font-weight:500;color:#185fa5;letter-spacing:.4px;border:0.5px solid #c8dff5}
+.ferio-div{margin:4px 1rem;padding:4px 10px;background:#fff8f8;border-radius:8px;font-size:11px;color:#999;border:0.5px solid #f5d0d0}
+
+/* Badges */
+.bloco{display:inline-block;font-size:9px;font-weight:500;padding:2px 6px;border-radius:8px;white-space:nowrap}
+.av{font-size:10px;display:inline-block;padding:3px 7px;border-radius:8px;font-weight:500;line-height:1.3}
+.badge{font-size:9px;display:inline-block;padding:1px 5px;border-radius:6px;font-weight:500;vertical-align:middle;white-space:nowrap}
+.sab{background:#faeeda;color:#854f0b}
+.ferio-b{background:#fcebeb;color:#a32d2d}
+.etapa1{background:#e6f1fb;color:#185fa5}
+.etapa2{background:#eaf3de;color:#3b6d11}
+.b1{background:#e6f1fb;color:#0c447c}
+.b2{background:#eaf3de;color:#27500a}
+.b3{background:#eeedfe;color:#3c3489}
+.b4{background:#faeeda;color:#633806}
+.b5{background:#e1f5ee;color:#085041}
+.b6{background:#fbeaf0;color:#72243e}
+.av-exp{background:#eeedfe;color:#3c3489}
+.av-fl{background:#faeeda;color:#854f0b}
+.av-proj{background:#eaf3de;color:#3b6d11}
+.av-apres{background:#faece7;color:#993c1d}
+.av-heur{background:#e1f5ee;color:#0f6e56}
+.av-orient{background:#f1efe8;color:#5f5e5a}
+.av-prova{background:#fcebeb;color:#a32d2d}
+.dot-b1{background:#378add}.dot-b2{background:#639922}.dot-b3{background:#7f77dd}
+.dot-b4{background:#ba7517}.dot-b5{background:#1d9e75}.dot-b6{background:#d4537e}
+
+@media(max-width:600px){
+  body{padding:0.4rem}
+  .header,.legend,.filter-row{padding-left:0.75rem;padding-right:0.75rem}
+  .cycle-note{margin:0 0.5rem 0.6rem}
+  .semana-block{margin:0 0.5rem 8px}
+  .etapa-div,.ferio-div{margin:4px 0.5rem}
+  .enc-row{grid-template-columns:1fr}
+  .enc-tipo{flex-direction:row;align-items:center;padding:7px 10px;border-right:none;border-bottom:0.5px solid #f0f0f0}
+  .enc-tipo::after{content:attr(data-date);font-size:10px;color:#bbb;margin-left:auto}
+  .enc-data{display:none}
+  .enc-conteudo{padding:6px 10px;border-right:none;border-bottom:0.5px solid #f0f0f0}
+  .enc-av{padding:6px 10px 8px}
+}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div class="header">
+  <div class="title">Planejamento Visual em Design para Web — TIN.0404 &middot; Matutino</div>
+  <div class="sub">4_Mult_M &middot; 35 alunos &middot; Diário SUAP 155201 &middot; Ter + Qua · 08:50–10:20 &middot; Prof.ª Ivana Lima &middot; IFRN Campus Natal Centro Histórico</div>
+</div>
+
+<div class="stats" id="statsBox"></div>
+
+<div class="cycle-note">
+  <strong>Ciclo semanal:</strong> Semana A &mdash; Teoria (aula expositiva + material distribuído) &rarr; Semana B &mdash; Avaliação (Ficha de Leitura sobre o material da semana anterior, com 1 semana de estudo). Na Etapa 2, o ciclo passa a ser Orientação &rarr; Entrega de etapa do projeto.
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#185fa5"></div> Teoria</div>
+  <div class="leg"><div class="dot" style="background:#ba7517"></div> Avaliação</div>
+  <div class="leg"><div class="dot" style="background:#7f77dd"></div> Experiência inicial</div>
+  <div class="leg"><div class="dot" style="background:#639922"></div> Entrega de projeto</div>
+  <div class="leg"><div class="dot" style="background:#993c1d"></div> Banca</div>
+  <div class="leg"><div class="dot" style="background:#a32d2d"></div> Prova</div>
+  <div class="leg"><div class="dot" style="background:#fac775"></div> Sábado letivo</div>
+</div>
+
+<div class="filter-row">
+  <span>Filtrar:</span>
+  <select onchange="filterEtapa(this.value)">
+    <option value="">Todas as etapas</option>
+    <option value="1">Etapa 1</option>
+    <option value="2">Etapa 2</option>
+  </select>
+  <select onchange="filterBloco(this.value)">
+    <option value="">Todos os blocos</option>
+    <option value="b1">Bloco 1 — Fundamentos IHC</option>
+    <option value="b2">Bloco 2 — Usabilidade &amp; Acessibilidade</option>
+    <option value="b3">Bloco 3 — Ferramentas visuais</option>
+    <option value="b4">Bloco 4 — Projeto</option>
+    <option value="b5">Bloco 5 — Refinamento</option>
+    <option value="b6">Bloco 6 — Encerramento</option>
+  </select>
+</div>
+
+<div id="main" style="padding-bottom:1rem"></div>
+</div>
+
+<script>
+const TURMA='M';
+const bLabel={b1:'B1 · IHC',b2:'B2 · Usabilidade',b3:'B3 · Ferramentas',b4:'B4 · Projeto',b5:'B5 · Refinamento',b6:'B6 · Final'};
+const tipoLabel={t:'Teoria',a:'Avaliação',e:'Experiência',proj:'Entrega',banca:'Banca',orient:'Orientação',prova:'Prova'};
+const tipoClass={t:'tipo-t',a:'tipo-a',e:'tipo-e',proj:'tipo-proj',banca:'tipo-banca',orient:'tipo-orient',prova:'tipo-prova'};
+const rowClass={t:'t-row',a:'a-row',e:'e-row',proj:'proj-row',banca:'banca-row',orient:'orient-row',prova:'prova-row'};
+
+const DATA=[
+  {etapa:'ETAPA 1 — 12/03 a 18/05/2026 · Fundamentos do Design de Interação'},
+  {s:1,e:1,b:'b1',
+    t:{a:'A01–02',dm:'Ter 17/03',dv:'Sex 13/03',
+       conteudo:'<b>Apresentação da disciplina</b> — Ementa, regras e contrato didático · Dinâmica de avaliação contínua · Google Classroom e Pixel Design (GEM) · Assinatura do Termo de Ciência · Primeiro olhar: o que esperam da disciplina?'},
+    a:{a:'A03–04',dm:'Qua 18/03',dv:'Qua 18/03',tipo:'e',
+       conteudo:'<b>Experiência inicial — "Como é ser usuário?"</b> · Reflexão coletiva sobre frustrações com produtos digitais · Conceitos-âncora sem definição formal: interface, usabilidade, UX · O impacto cognitivo do novo · Podcast de reflexão · <em>Material 1 distribuído: IHC · Design de Interação</em>',
+       av:'av-exp',avt:'Participação · sem nota'}},
+  {s:2,e:1,b:'b1',
+    t:{a:'A05–06',dm:'Ter 24/03',dv:'Sex 20/03',
+       conteudo:'<b>Teoria 1 · Design de Interação &amp; IHC</b> — O que é uma interface? · Affordance, feedback e mapeamento · Primeiros contatos com o campo · Histórico e contexto · <em>Aprofundamento do Material 1</em>'},
+    a:{a:'A07–08',dm:'Qua 25/03',dv:'Qua 25/03',
+       conteudo:'<b>Avaliação 1 — Material 1</b> · Ficha de Leitura sobre IHC e Design de Interação · <em>Material 2 distribuído: UX · Jornada do usuário · Elementos</em>',
+       av:'av-fl',avt:'Ficha de Leitura 1 — 50pts'}},
+  {s:3,e:1,b:'b1',
+    t:{a:'A09–10',dm:'Sáb 28/03',dv:'Sex 27/03',sabM:true,
+       conteudo:'<b>Teoria 2 · Experiência do Usuário (UX)</b> — Elementos da UX · A jornada do usuário · Expectativas vs. realidade · Personas e cenários · Por onde começa o design de interação? · <em>Aprofundamento do Material 2</em>'},
+    a:{a:'A11–12',dm:'Ter 31/03',dv:'Qua 01/04',
+       conteudo:'<b>Avaliação 2 — Material 2</b> · Ficha de Leitura sobre UX e Jornada do usuário · <em>Material 3 distribuído: DCU · Design Centrado no Usuário</em>',
+       av:'av-fl',avt:'Ficha de Leitura 2 — 50pts'}},
+  {s:4,e:1,b:'b1',
+    t:{a:'A13–14',dm:'Qua 01/04',dv:'Qua 08/04',
+       conteudo:'<b>Teoria 3 · Design Centrado no Usuário (DCU)</b> — Processo iterativo · Aprendendo com os erros · Personas · Delimitando o problema · Diagrama de Gantt · <em>Aprofundamento do Material 3</em>'},
+    a:{a:'A15–16',dm:'Ter 07/04',dv:'Sex 10/04',
+       conteudo:'<b>Avaliação 3 — Material 3</b> · Ficha de Leitura sobre DCU e Personas · <em>Material 4 distribuído: Usabilidade · Heurísticas de Nielsen (1–5)</em>',
+       av:'av-fl',avt:'Ficha de Leitura 3 — 50pts'}},
+  {ferio:true,fm:'Sex 03/04 — Sexta-feira Santa',fv:'Sex 03/04 — Sexta-feira Santa'},
+  {s:5,e:1,b:'b2',
+    t:{a:'A17–18',dm:'Qua 08/04',dv:'Qua 15/04',
+       conteudo:'<b>Teoria 4 · Usabilidade &amp; Heurísticas de Nielsen (1–5)</b> — Conceitos e métricas · Eficiência, eficácia e satisfação · Análise de interfaces com checklist · <em>Aprofundamento do Material 4</em>'},
+    a:{a:'A19–20',dm:'Sáb 11/04',dv:'Sex 17/04',sabM:true,
+       conteudo:'<b>Avaliação 4 — Material 4</b> · Ficha de Leitura sobre Usabilidade e Heurísticas 1–5 · <em>Material 5 distribuído: Heurísticas 6–10 · Acessibilidade WCAG</em>',
+       av:'av-fl',avt:'Ficha de Leitura 4 — 50pts'}},
+  {ferio:true,fm:'Ter 21/04 — Tiradentes',fv:'Sem impacto direto nesta semana'},
+  {s:6,e:1,b:'b2',
+    t:{a:'A21–22',dm:'Ter 14/04',dv:'Sáb 18/04',sabV:true,
+       conteudo:'<b>Teoria 5 · Heurísticas (6–10) &amp; Acessibilidade</b> — Completando o conjunto · Avaliação heurística na prática · WCAG 2.1 · Design inclusivo · Contraste e legibilidade · <em>Aprofundamento do Material 5</em>'},
+    a:{a:'A23–24',dm:'Qua 15/04',dv:'Qua 22/04',
+       conteudo:'<b>Avaliação 5 — Material 5</b> · Ficha de Leitura sobre Heurísticas 6–10 e Acessibilidade · <em>Material 6 distribuído: Arquitetura da Informação</em>',
+       av:'av-fl',avt:'Ficha de Leitura 5 — 50pts'}},
+  {s:7,e:1,b:'b2',
+    t:{a:'A25–26',dm:'Qua 22/04',dv:'Sex 24/04',
+       conteudo:'<b>Teoria 6 · Arquitetura da Informação (AI)</b> — Conceito e estrutura · I4 Now · O que a maioria dos sites tem em comum · Como a AI impacta o projeto · <em>Aprofundamento do Material 6</em>'},
+    a:{a:'A27–28',dm:'Ter 28/04',dv:'Qua 29/04',
+       conteudo:'<b>Avaliação 6 — Material 6</b> · Ficha de Leitura sobre Arquitetura da Informação · <em>Material 7 distribuído: Grid · Tipografia · Teoria das Cores</em>',
+       av:'av-fl',avt:'Ficha de Leitura 6 — 50pts'}},
+  {s:8,e:1,b:'b3',
+    t:{a:'A29–30',dm:'Qua 29/04',dv:'Qua 06/05',
+       conteudo:'<b>Teoria 7 · Grid · Tipografia · Cores</b> — Grid responsivo e breakpoints · Hierarquia tipográfica · Teoria das cores para interfaces · Contraste WCAG · Iconografia · <em>Aprofundamento do Material 7</em>'},
+    a:{a:'A31–32',dm:'Ter 05/05',dv:'Sex 08/05',
+       conteudo:'<b>Avaliação 7 — Material 7</b> · Ficha de Leitura sobre Grid, Tipografia e Cores · <em>Material 8 distribuído: Wireframe · Introdução ao Figma</em>',
+       av:'av-fl',avt:'Ficha de Leitura 7 — 50pts'}},
+  {s:9,e:1,b:'b3',
+    t:{a:'A33–34',dm:'Qua 06/05',dv:'Sáb 09/05',sabV:true,
+       conteudo:'<b>Teoria 8 · Wireframe &amp; Figma</b> — Conceito, tipos e ferramentas · Baixa fidelidade no papel · Fluxos de navegação · Introdução ao Figma · Componentes e auto layout · <em>Aprofundamento do Material 8</em>'},
+    a:{a:'A35–36',dm:'Sáb 09/05',dv:'Qua 13/05',sabM:true,
+       conteudo:'<b>Avaliação 8 — Material 8</b> · Ficha de Leitura sobre Wireframe e Figma · <em>Material 9 distribuído: Protótipo interativo · Design system</em>',
+       av:'av-fl',avt:'Ficha de Leitura 8 — 50pts'}},
+  {s:10,e:1,b:'b3',
+    t:{a:'A37–38',dm:'Ter 12/05',dv:'Sex 15/05',
+       conteudo:'<b>Teoria 9 · Protótipo &amp; Design System</b> — Protótipo interativo no Figma · Fluxos e smart animate · Design system: biblioteca de componentes · Revisão geral da Etapa 1 · <em>Aprofundamento do Material 9</em>'},
+    a:{a:'A39–40',dm:'Qua 13/05',dv:'Qua 20/05',
+       conteudo:'<b>Avaliação 9 — Material 9</b> · Ficha de Leitura sobre Prototipagem e Design System · Encerramento da Etapa 1 · Orientações para o Projeto (Etapa 2)',
+       av:'av-fl',avt:'Ficha de Leitura 9 — 50pts'}},
+  {etapa:'ETAPA 2 — 19/05 a 20/07/2026 · Projeto de Interface com IA'},
+  {s:11,e:2,b:'b4',
+    t:{a:'A41–42',dm:'Ter 19/05',dv:'Sex 22/05',
+       conteudo:'<b>Orientação · Projeto — Briefing</b> — Definição do produto digital · Público-alvo · Benchmarking · O que evitar em UX · IA no processo: ChatGPT, Gemini, Copilot · Ferramentas para web'},
+    a:{a:'A43–44',dm:'Qua 20/05',dv:'Sáb 23/05',sabV:true,tipo:'proj',
+       conteudo:'<b>Entrega 1 · Briefing</b> — Definição do produto, público-alvo e objetivos · Benchmarking com análise heurística de 2 referências · Registro de uso de IA',
+       av:'av-proj',avt:'Entrega Briefing — 50pts'}},
+  {s:12,e:2,b:'b4',
+    t:{a:'A45–46',dm:'Sáb 23/05',dv:'Qua 27/05',sabM:true,
+       conteudo:'<b>Orientação · Arquitetura da Informação do projeto</b> — Sitemap · Estrutura de navegação · FigJam · IA para geração de conteúdo e estrutura · Primeiras decisões de AI'},
+    a:{a:'A47–48',dm:'Ter 26/05',dv:'Sex 29/05',tipo:'proj',
+       conteudo:'<b>Entrega 2 · Sitemap &amp; Fluxo de navegação</b> — Mapa do site completo · Documentação das decisões de Arquitetura da Informação · Registro de uso de IA',
+       av:'av-proj',avt:'Entrega Sitemap — 50pts'}},
+  {s:13,e:2,b:'b4',
+    t:{a:'A49–50',dm:'Qua 27/05',dv:'Qua 03/06',
+       conteudo:'<b>Orientação · Wireframe</b> — Baixa e média fidelidade · Organização das telas e fluxos principais · IA para geração de wireframes: Uizard, Figma AI · Revisão coletiva'},
+    a:{a:'A51–52',dm:'Ter 02/06',dv:'Sáb 06/06',sabV:true,tipo:'proj',
+       conteudo:'<b>Entrega 3 · Wireframe</b> — Mínimo 4 telas principais em baixa/média fidelidade · Anotações de UX · Registro de uso de IA',
+       av:'av-proj',avt:'Entrega Wireframe — 50pts'}},
+  {s:14,e:2,b:'b4',
+    t:{a:'A53–54',dm:'Qua 03/06',dv:'Qua 10/06',
+       conteudo:'<b>Orientação · Design de alta fidelidade</b> — Identidade visual aplicada · Sistema de cores e tipografia · IA para paletas, ícones e elementos visuais · Design tokens · Componentização no Figma'},
+    a:{a:'A55–56',dm:'Ter 09/06',dv:'Sex 12/06',tipo:'proj',
+       conteudo:'<b>Entrega 4 · Design de alta fidelidade</b> — Mínimo 4 telas com design visual completo · Design system parcial documentado · Registro de uso de IA',
+       av:'av-proj',avt:'Entrega Design — 50pts'}},
+  {s:15,e:2,b:'b4',
+    t:{a:'A57–58',dm:'Qua 10/06',dv:'Qua 17/06',
+       conteudo:'<b>Orientação · Protótipo interativo</b> — Conexão das telas · Smart animate · Fluxos de navegação · IA para documentação do design system · Revisão de acessibilidade WCAG'},
+    a:{a:'A59–60',dm:'Ter 16/06',dv:'Sex 19/06',tipo:'proj',
+       conteudo:'<b>Entrega 5 · Protótipo navegável</b> — Todas as telas conectadas · Fluxos principais funcionando · Design system documentado · Registro de uso de IA',
+       av:'av-proj',avt:'Entrega Protótipo — 50pts'}},
+  {s:16,e:2,b:'b5',
+    t:{a:'A61–62',dm:'Qua 17/06',dv:'Qua 24/06',
+       conteudo:'<b>Orientação · Avaliação heurística do projeto</b> — Revisão das 10 heurísticas aplicadas ao próprio projeto · Ficha de avaliação cruzada · IA para registro e relatório de problemas encontrados'},
+    a:{a:'A63–64',dm:'Ter 23/06',dv:'Sex 26/06',tipo:'banca',
+       conteudo:'<b>Apresentação parcial — Banca interna</b> — Apresentação do protótipo · Feedback coletivo e da professora · Arguição sobre decisões de design e uso de IA · Plano de ajustes',
+       av:'av-apres',avt:'Apresentação Parcial — 50pts'}},
+  {s:17,e:2,b:'b5',
+    t:{a:'A65–66',dm:'Qua 24/06',dv:'Qua 01/07',
+       conteudo:'<b>Orientação · Refinamento pós-banca</b> — Ajustes baseados no feedback · IA para otimização de fluxos e consistência visual · Verificação final de acessibilidade · Orientação individual'},
+    a:{a:'A67–68',dm:'Ter 30/06',dv:'Sex 03/07',tipo:'proj',
+       conteudo:'<b>Entrega 6 · Projeto refinado</b> — Ficha heurística preenchida · Relatório de ajustes pós-banca · Registro atualizado do uso de IA no processo',
+       av:'av-heur',avt:'Ficha Heurística + Refinamento — 50pts'}},
+  {s:18,e:2,b:'b5',
+    t:{a:'A69–70',dm:'Qua 01/07',dv:'Qua 08/07',
+       conteudo:'<b>Orientação · Preparação da banca final</b> — Narrativa do produto · Storytelling de design · Como apresentar decisões e uso de IA · Portfólio profissional: organização e publicação'},
+    a:{a:'A71–72',dm:'Ter 07/07',dv:'Sex 10/07',tipo:'orient',
+       conteudo:'<b>Orientação individual</b> — Revisão final do projeto · Ajustes na apresentação · Ensaio de apresentação · Sem avaliação formal',
+       av:'av-orient',avt:'Orientação — sem nota'}},
+  {s:19,e:2,b:'b6',
+    t:{a:'A73–74',dm:'Qua 08/07',dv:'Qua 15/07',
+       conteudo:'<b>Encerramento · Perspectivas</b> — Tendências em UX/UI · IA no mercado de design · Perspectivas profissionais · Devolutiva coletiva da professora · Próximos passos'},
+    a:{a:'A75–76',dm:'Ter 14/07',dv:'Sáb 11/07',sabV:true,tipo:'banca',
+       conteudo:'<b>Apresentação final — Banca pública</b> — Apresentação do projeto web completo · Arguição sobre processo, produto e uso de IA · Avaliação do processo e do produto',
+       av:'av-apres',avt:'Apresentação Final — 50pts'}},
+  {s:20,e:2,b:'b6',
+    t:{a:'A77–78',dm:'Qua 15/07',dv:'Sex 17/07',
+       conteudo:'<b>Entrega final do projeto completo</b> — Arquivo Figma completo · Documentação do processo · Registro de uso de IA · Devolutiva individual da professora'},
+    a:{a:'A79–80',dm:'Ter 21/07',dv:'Qua 22/07',tipo:'prova',
+       conteudo:'<b>Prova Etapa 2</b> — Avaliação objetiva · IHC · Usabilidade · Heurísticas · UX · Acessibilidade · Arquitetura da Informação · Wireframe · Prototipagem · IA no design',
+       av:'av-prova',avt:'Prova Etapa 2 — 100pts'}}
+];
+
+let etapaF='',blocoF='';
+
+function render(){
+  const main=document.getElementById('main');
+  main.innerHTML='';
+  let semN=0;
+  DATA.forEach(r=>{
+    if(r.etapa){
+      if(etapaF)return;
+      const d=document.createElement('div');
+      d.className='etapa-div';d.textContent=r.etapa;
+      main.appendChild(d);return;
+    }
+    if(r.ferio){
+      const d=document.createElement('div');
+      d.className='ferio-div';
+      const info=TURMA==='M'?r.fm:r.fv;
+      d.innerHTML='<span class="badge ferio-b">Sem aula</span> '+info;
+      main.appendChild(d);return;
+    }
+    if(etapaF&&r.e!=parseInt(etapaF))return;
+    if(blocoF&&r.b!==blocoF)return;
+    semN++;
+    const etClass=r.e===1?'etapa1':'etapa2';
+    const etLabel=r.e===1?'Etapa 1':'Etapa 2';
+    const block=document.createElement('div');
+    block.className='semana-block';
+    // Header
+    const hdr=document.createElement('div');
+    hdr.className='semana-header';
+    const matIcon=r.e===1&&r.s>1?'<span class="estuda-nota">· avalia material da semana anterior</span>':'';
+    hdr.innerHTML='<span>Semana '+semN+'</span><span class="bloco '+r.b+'">'+bLabel[r.b]+'</span>'+matIcon+'<span class="badge '+etClass+' etb">'+etLabel+'</span>';
+    block.appendChild(hdr);
+    // Teoria row
+    block.appendChild(buildRow(r.t,'t'));
+    // A row
+    const tipoA=r.a.tipo||'a';
+    block.appendChild(buildRow(r.a,tipoA));
+    main.appendChild(block);
+  });
+  updateStats();
+}
+
+function buildRow(enc,tipo){
+  const row=document.createElement('div');
+  row.className='enc-row '+(rowClass[tipo]||'a-row');
+  const dt=TURMA==='M'?enc.dm:enc.dv;
+  const isSab=(TURMA==='M'&&enc.sabM)||(TURMA==='V'&&enc.sabV);
+  const sabBadge=isSab?' <span class="badge sab">Sáb. letivo</span>':'';
+  const label=tipoLabel[tipo]||'Avaliação';
+  const cls=tipoClass[tipo]||'tipo-a';
+  const avHTML=enc.av?'<span class="av '+enc.av+'">'+enc.avt+'</span>':'<span class="av av-orient">—</span>';
+  row.innerHTML=
+    '<div class="enc-tipo" data-date="'+(dt||'').replace(' ★','')+'">'+
+      '<span class="tipo-pill '+cls+'">'+label+'</span>'+
+      '<span class="aula-num">'+enc.a+'</span>'+
+    '</div>'+
+    '<div class="enc-data">'+(dt||'').replace(' ★','')+sabBadge+'</div>'+
+    '<div class="enc-conteudo">'+enc.conteudo+'</div>'+
+    '<div class="enc-av">'+avHTML+'</div>';
+  return row;
+}
+
+function updateStats(){
+  const weeks=DATA.filter(r=>r.s);
+  const e1=weeks.filter(r=>r.e===1).length;
+  const e2=weeks.filter(r=>r.e===2).length;
+  const sabs=weeks.flatMap(r=>[r.t,r.a]).filter(enc=>(TURMA==='M'&&enc.sabM)||(TURMA==='V'&&enc.sabV)).length;
+  const fls=weeks.filter(r=>r.a.av==='av-fl').length;
+  const projs=weeks.filter(r=>r.a.av==='av-proj').length;
+  const bancas=weeks.filter(r=>r.a.tipo==='banca').length;
+  document.getElementById('statsBox').innerHTML=
+    '<div class="stat"><b>'+weeks.length+'</b>semanas</div>'+
+    '<div class="stat"><b>'+(weeks.length*4)+'</b>aulas</div>'+
+    '<div class="stat"><b>'+e1+'</b>sem. Etapa 1</div>'+
+    '<div class="stat"><b>'+e2+'</b>sem. Etapa 2</div>'+
+    '<div class="stat"><b>'+sabs+'</b>sáb. letivos</div>'+
+    '<div class="stat"><b>'+fls+'</b>Fichas de Leitura</div>'+
+    '<div class="stat"><b>'+projs+'</b>Entregas Projeto</div>'+
+    '<div class="stat"><b>'+bancas+'</b>Bancas</div>';
+}
+
+function filterEtapa(v){etapaF=v;render()}
+function filterBloco(v){blocoF=v;render()}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre a Professora · Prof.ª Ivana dos Santos | IFRN</title>
+  <meta name="description" content="Trajetoria academica e profissional de Prof.ª Ivana dos Santos — Design Grafico e Multimidia, IFRN Campus Natal Centro Historico.">
+  <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/template/logo/favicon.svg">
+  <link rel="stylesheet" href="assets/css/vendors/bootstrap-grid.min.css">
+  <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/vendors/aos.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    :root { --laranja:#D94F00; --verde:#007A4D; --verde-esc:#005C39; }
+    .ifrn-topbar {
+      background: var(--verde-esc);
+      padding: 7px 30px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    .ifrn-topbar span, .ifrn-topbar a {
+      color: rgba(255,255,255,.85); font-size: 12px; text-decoration: none;
+      font-family: var(--tc-body-font-family);
+    }
+    .ifrn-topbar a:hover { color: #fff; text-decoration: underline; }
+    .ifrn-topbar .semestre-pill {
+      background: var(--laranja); color: #fff;
+      padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 8px; }
+    .footer-nav { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .tl-list { list-style: none; padding: 0; margin: 0; }
+    .tl-item {
+      position: relative;
+      padding-left: 20px;
+      padding-bottom: 28px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: 0; top: 6px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--tc-neutral-300);
+    }
+    .tl-item::after {
+      content: '';
+      position: absolute; left: 3px; top: 14px;
+      width: 1px; bottom: 0;
+      background: var(--tc-neutral-200);
+    }
+    .tl-item:last-child::after { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- IFRN Topbar institucional -->
+<div class="ifrn-topbar" data-testid="ifrn-topbar">
+  <span>IFRN — Campus Natal Centro Historico &nbsp;·&nbsp; Design Grafico &amp; Multimidia</span>
+  <div class="d-flex align-items-center gap-3">
+    <a href="/">Site da Disciplina</a>
+    <span class="semestre-pill" data-testid="semestre-pill">2026.1</span>
+  </div>
+</div>
+
+<!-- Navbar (componente do template) -->
+<div class="navbar">
+  <a href="/blog" class="navbar-brand" style="text-decoration:none">
+    <span class="fw-extra-bold fs-5 text-900">Grafo.</span>
+  </a>
+  <ul class="navbar-nav d-none d-lg-flex">
+    <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+    <li class="nav-item active"><a class="nav-link fw-medium" href="/sobre">Sobre</a></li>
+    <li class="nav-item"><a class="nav-link" href="/">Disciplinas</a></li>
+  </ul>
+  <div class="group-btn-right d-none d-lg-flex align-items-center gap-3">
+    <a href="/" class="btn btn-dark btn-sm" style="padding:10px 24px">Site da Disciplina</a>
+  </div>
+</div>
+
+<!-- Conteudo principal -->
+<section class="sec-padding">
+  <div class="container">
+
+    <!-- Section title -->
+    <div class="section-title mb-30" data-testid="section-sobre">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+      <h5 class="fw-bold ms-2 me-3">Prof.ª Ivana dos Santos</h5>
+      <p class="text-500 mb-0 d-none d-md-block" style="font-size:14px">IFRN — Design Grafico &amp; Multimidia</p>
+      <a href="/blog" class="btn btn-dark btn-sm ms-auto" style="padding:10px 24px">Blog Grafo</a>
+    </div>
+
+    <div class="row" style="gap:0">
+
+      <!-- Coluna principal -->
+      <div class="col-lg-8" style="padding-right:32px">
+
+        <!-- Author card (componente nativo do template) -->
+        <div class="author-card mb-30" data-aos="fade-up" data-testid="author-card">
+          <div class="row align-items-start g-4">
+            <div class="col-md-3">
+              <img id="perfil-foto" src="assets/imgs/other/img-other-1.png" alt="Prof.ª Ivana dos Santos"
+                   style="width:100%;border-radius:12px;object-fit:cover;aspect-ratio:1">
+            </div>
+            <div class="col-md-9">
+              <h4 id="perfil-nome" class="fw-extra-bold text-900 mb-2" data-testid="author-name">Prof.ª Ivana dos Santos</h4>
+              <p id="perfil-bio" class="text-500 mb-3" style="font-size:15px;line-height:1.7">
+                Professora de Design Gráfico e Multimídia no IFRN — Campus Natal Centro Histórico.
+              </p>
+              <div class="d-flex align-items-center gap-3 flex-wrap">
+                <a id="perfil-email-btn" href="mailto:ivana.santos@ifrn.edu.br" class="btn btn-dark btn-sm" style="padding:10px 24px">E-mail</a>
+                <a id="perfil-lattes-btn" href="https://lattes.cnpq.br/" target="_blank" class="btn btn-sm bg-100 text-900" style="padding:10px 24px;border-radius:50px">Lattes</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trajetoria -->
+        <div class="mb-30" data-aos="fade-up" data-testid="section-trajetoria">
+          <div class="section-title mb-4">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Trajetória</h5>
+          </div>
+          <ul id="perfil-trajetoria" class="tl-list"></ul>
+        </div>
+
+        <!-- Areas de interesse -->
+        <div class="mb-30" data-aos="fade-up" data-testid="section-areas">
+          <div class="section-title mb-4">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Áreas de interesse</h5>
+          </div>
+          <div id="perfil-areas" class="d-flex flex-wrap gap-2" data-testid="areas-list"></div>
+        </div>
+
+        <!-- Historico de semestres -->
+        <div data-aos="fade-up" data-testid="section-historico">
+          <div class="section-title mb-4">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Historico de semestres</h5>
+          </div>
+          <div class="row g-3">
+
+            <div class="col-lg-6" data-testid="semester-current">
+              <div class="bg-900" style="padding:24px;border-radius:16px;height:100%">
+                <a href="#" class="badge bg-100 text-900 mb-3" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">Em andamento</a>
+                <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">2026.1</p>
+                <p class="text-white fw-semi-bold mb-1" style="font-size:15px;line-height:1.4">Design Editorial · Identidade Visual · Teoria da Cor · Composicao</p>
+                <p class="text-500" style="font-size:12px;margin:0">4 turmas · 112 alunos</p>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-testid="semester-20252">
+              <div style="padding:24px;border-radius:16px;border:1px solid var(--tc-neutral-200);background:var(--tc-system-white);height:100%">
+                <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">2025.2</p>
+                <p class="text-900 fw-semi-bold mb-1" style="font-size:15px;line-height:1.4">Design Editorial · Identidade Visual · Teoria da Cor</p>
+                <p class="text-400 mb-0" style="font-size:12px">3 turmas · 84 alunos</p>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-testid="semester-20251">
+              <div style="padding:24px;border-radius:16px;border:1px solid var(--tc-neutral-200);background:var(--tc-system-white);height:100%">
+                <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">2025.1</p>
+                <p class="text-900 fw-semi-bold mb-1" style="font-size:15px;line-height:1.4">Composicao &amp; Gestalt · Design Editorial</p>
+                <p class="text-400 mb-0" style="font-size:12px">2 turmas · 56 alunos</p>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-testid="semester-20242">
+              <div style="padding:24px;border-radius:16px;border:1px solid var(--tc-neutral-200);background:var(--tc-system-white);height:100%">
+                <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">2024.2</p>
+                <p class="text-900 fw-semi-bold mb-1" style="font-size:15px;line-height:1.4">Teoria da Cor · Identidade Visual</p>
+                <p class="text-400 mb-0" style="font-size:12px">2 turmas · 60 alunos</p>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-testid="semester-20241">
+              <div style="padding:24px;border-radius:16px;border:1px solid var(--tc-neutral-200);background:var(--tc-system-white);height:100%">
+                <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">2024.1</p>
+                <p class="text-900 fw-semi-bold mb-1" style="font-size:15px;line-height:1.4">Design Editorial · Composicao</p>
+                <p class="text-400 mb-0" style="font-size:12px">2 turmas · 54 alunos</p>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-testid="semester-20232">
+              <div style="padding:24px;border-radius:16px;border:1px solid var(--tc-neutral-200);background:var(--tc-system-white);height:100%">
+                <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">2023.2</p>
+                <p class="text-900 fw-semi-bold mb-1" style="font-size:15px;line-height:1.4">Identidade Visual · Teoria da Cor</p>
+                <p class="text-400 mb-0" style="font-size:12px">2 turmas · 58 alunos</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <div style="position:sticky;top:84px">
+
+          <!-- Contato -->
+          <div class="section-title mb-4" data-testid="contact-heading">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Contato</h5>
+          </div>
+          <div class="mb-4" style="padding:24px;border:1px solid var(--tc-neutral-200);border-radius:16px;background:var(--tc-system-white)" data-testid="contact-panel">
+            <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">E-mail</p>
+            <p class="text-900 mb-3" style="font-size:14px">ivana.santos@ifrn.edu.br</p>
+            <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">Atendimento</p>
+            <p class="text-900 mb-3" style="font-size:14px">Terças e quintas, 14h–16h<br>Sala de professores — Bloco A</p>
+            <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">Campus</p>
+            <p class="text-900 mb-0" style="font-size:14px">Natal Centro Historico<br>Av. Senador Salgado Filho, 1559</p>
+          </div>
+
+          <!-- Categorias do blog -->
+          <div class="section-title mb-4" data-testid="links-heading">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">No blog</h5>
+          </div>
+          <div class="mb-4 col-stack" data-testid="links-panel">
+            <a href="/blog" class="tag-item">
+              <img src="assets/imgs/template/icons/tag-icon-1.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Fundamentos</span>
+              <span class="number">3</span>
+            </a>
+            <a href="/blog" class="tag-item">
+              <img src="assets/imgs/template/icons/tag-icon-2.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Teoria da Cor</span>
+              <span class="number">2</span>
+            </a>
+            <a href="/blog" class="tag-item">
+              <img src="assets/imgs/template/icons/tag-icon-3.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Identidade Visual</span>
+              <span class="number">2</span>
+            </a>
+            <a href="/blog" class="tag-item">
+              <img src="assets/imgs/template/icons/tag-icon-4.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Design Editorial</span>
+              <span class="number">4</span>
+            </a>
+          </div>
+
+          <!-- Posts recentes -->
+          <div class="section-title mb-4" data-testid="recent-heading">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Posts recentes</h5>
+          </div>
+          <div class="col-stack" data-testid="recent-posts-panel">
+            <article class="article card-6">
+              <a href="/blog" class="thumbnail">
+                <img src="assets/imgs/page/img-8.png" alt="Hierarquia tipografica">
+              </a>
+              <div class="card-body">
+                <a href="/blog" class="badge bg-100 text-900" style="font-size:11px">Fundamentos</a>
+                <h6 class="text-900" style="font-size:13px;margin:0">
+                  <a href="/blog" class="text-900" style="text-decoration:none">Hierarquia tipografica</a>
+                </h6>
+                <span class="comment">24 fev 2026</span>
+              </div>
+            </article>
+            <article class="article card-6">
+              <a href="/blog" class="thumbnail">
+                <img src="assets/imgs/page/img-9.png" alt="O vermelho nao e universal">
+              </a>
+              <div class="card-body">
+                <a href="/blog" class="badge bg-100 text-900" style="font-size:11px">Teoria da Cor</a>
+                <h6 class="text-900" style="font-size:13px;margin:0">
+                  <a href="/blog" class="text-900" style="text-decoration:none">O vermelho nao e universal</a>
+                </h6>
+                <span class="comment">17 fev 2026</span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-900" style="padding:40px 0 24px">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 mb-4 mb-lg-0">
+        <div class="fw-extra-bold fs-5 text-white mb-2">Grafo.</div>
+        <p class="text-400" style="font-size:14px;line-height:1.7;margin:0 0 16px">
+          Blog de design e cultura visual.<br>Prof.ª Ivana dos Santos · IFRN Campus Natal Centro Historico.
+        </p>
+        <a href="https://lattes.cnpq.br/" target="_blank" class="btn btn-sm"
+           style="border:1px solid var(--tc-neutral-600);color:var(--tc-neutral-400);padding:8px 20px;border-radius:8px;font-size:13px">
+          Curriculo Lattes
+        </a>
+      </div>
+      <div class="col-lg-3 col-6 mb-4 mb-lg-0">
+        <p class="text-600" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px">Navegacao</p>
+        <ul class="footer-nav">
+          <li><a href="/blog" class="text-400" style="text-decoration:none;font-size:14px">Blog Grafo</a></li>
+          <li><a href="/sobre" class="text-400" style="text-decoration:none;font-size:14px">Sobre a Professora</a></li>
+          <li><a href="/" class="text-400" style="text-decoration:none;font-size:14px">Site da Disciplina</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-6">
+        <p class="text-600" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px">Acesso</p>
+        <ul class="footer-nav">
+          <li><a href="https://classroom.google.com" target="_blank" class="text-400" style="text-decoration:none;font-size:14px">Google Classroom</a></li>
+          <li><a href="https://suap.ifrn.edu.br" target="_blank" class="text-400" style="text-decoration:none;font-size:14px">SUAP IFRN</a></li>
+          <li><a href="/admin" class="text-400" style="text-decoration:none;font-size:14px">Painel Docente</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr style="border-color:var(--tc-neutral-700);margin:24px 0 20px">
+    <div class="d-flex justify-content-between flex-wrap gap-2 text-600" style="font-size:12px">
+      <span>2026 Prof.ª Ivana dos Santos · IFRN</span>
+      <span>Design Grafico e Multimidia · 2026.1</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/vendors/jquery-3.7.1.min.js"></script>
+<script src="assets/js/vendors/swiper-bundle.min.js"></script>
+<script src="assets/js/vendors/aos.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+(function(){
+  fetch('/api/perfil').then(r=>r.json()).then(p=>{
+    const foto = document.getElementById('perfil-foto');
+    if(foto) foto.src = 'assets/imgs/other/' + p.foto;
+
+    const nome = document.getElementById('perfil-nome');
+    if(nome) nome.textContent = p.nome;
+
+    const bio = document.getElementById('perfil-bio');
+    if(bio) bio.textContent = p.bio;
+
+    const emailBtn = document.getElementById('perfil-email-btn');
+    if(emailBtn && p.email){ emailBtn.href = 'mailto:' + p.email; }
+
+    const lattesBtn = document.getElementById('perfil-lattes-btn');
+    if(lattesBtn && p.lattes){ lattesBtn.href = p.lattes; }
+
+    const trajList = document.getElementById('perfil-trajetoria');
+    if(trajList && Array.isArray(p.trajetoria)){
+      trajList.innerHTML = p.trajetoria.map(t=>`
+        <li class="tl-item">
+          <p class="text-400 fw-bold mb-1" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em">${t.periodo||''}</p>
+          <p class="text-900 fw-semi-bold mb-0" style="font-size:15px">${t.titulo||''}</p>
+          <p class="text-500 mb-0" style="font-size:13px">${t.local||''}</p>
+        </li>`).join('');
+    }
+
+    const areasEl = document.getElementById('perfil-areas');
+    if(areasEl && Array.isArray(p.areas)){
+      areasEl.innerHTML = p.areas.map(a=>
+        `<a href="#" class="badge bg-100 text-900" style="padding:10px 20px;border-radius:50px;font-size:14px;font-weight:500">${a}</a>`
+      ).join('');
+    }
+  }).catch(console.error);
+})();
+</script>
+<script>AOS.init({ duration: 400, once: true });</script>
+</body>
+</html>

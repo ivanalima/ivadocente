@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grafo — Blog de Design · Prof.ª Ivana dos Santos | IFRN</title>
+  <meta name="description" content="Blog de design, educacao e cultura visual de Prof.ª Ivana dos Santos — IFRN Campus Natal Centro Historico.">
+  <link rel="shortcut icon" type="image/x-icon" href="assets/imgs/template/logo/favicon.svg">
+  <link rel="stylesheet" href="assets/css/vendors/bootstrap-grid.min.css">
+  <link rel="stylesheet" href="assets/css/vendors/swiper-bundle.min.css">
+  <link rel="stylesheet" href="assets/css/vendors/aos.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    :root { --laranja:#D94F00; --verde:#007A4D; --verde-esc:#005C39; }
+    .ifrn-topbar {
+      background: var(--verde-esc);
+      padding: 7px 30px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    .ifrn-topbar span, .ifrn-topbar a {
+      color: rgba(255,255,255,.85); font-size: 12px; text-decoration: none;
+      font-family: var(--tc-body-font-family);
+    }
+    .ifrn-topbar a:hover { color: #fff; text-decoration: underline; }
+    .ifrn-topbar .semestre-pill {
+      background: var(--laranja); color: #fff;
+      padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 8px; }
+    .footer-nav { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- IFRN Topbar institucional -->
+<div class="ifrn-topbar" data-testid="ifrn-topbar">
+  <span>IFRN — Campus Natal Centro Historico &nbsp;·&nbsp; Design Grafico &amp; Multimidia</span>
+  <div class="d-flex align-items-center gap-3">
+    <a href="/">Site da Disciplina</a>
+    <span class="semestre-pill" data-testid="semestre-pill">2026.1</span>
+  </div>
+</div>
+
+<!-- Navbar (componente do template) -->
+<div class="navbar">
+  <a href="/blog" class="navbar-brand" style="text-decoration:none">
+    <span class="fw-extra-bold fs-5 text-900">Grafo.</span>
+  </a>
+  <ul class="navbar-nav d-none d-lg-flex">
+    <li class="nav-item active"><a class="nav-link fw-medium" href="/blog">Blog</a></li>
+    <li class="nav-item"><a class="nav-link" href="/sobre">Sobre</a></li>
+    <li class="nav-item"><a class="nav-link" href="/">Disciplinas</a></li>
+  </ul>
+  <div class="group-btn-right d-none d-lg-flex align-items-center gap-3">
+    <a href="/" class="btn btn-dark btn-sm" style="padding:10px 24px">Site da Disciplina</a>
+  </div>
+</div>
+
+<!-- Conteudo principal -->
+<section class="sec-padding">
+  <div class="container">
+
+    <!-- Section title -->
+    <div class="section-title mb-30" data-testid="section-posts">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+      <h5 class="fw-bold ms-2 me-3">Grafo</h5>
+      <p class="text-500 mb-0 d-none d-md-block" style="font-size:14px">Design, educacao e cultura visual</p>
+      <a href="/sobre" class="btn btn-dark btn-sm ms-auto" style="padding:10px 24px">Sobre a autora</a>
+    </div>
+
+    <div class="row" style="gap:0">
+
+      <!-- Posts principais -->
+      <div class="col-lg-8" style="padding-right:32px">
+
+        <!-- Post 1: card-1 (featured) -->
+        <div class="mb-4" data-aos="fade-up" data-testid="post-1">
+          <article class="article card-1">
+            <a href="#" class="card-img-top">
+              <img src="assets/imgs/page/img-1.png" alt="Hierarquia tipografica" style="width:100%;height:380px;object-fit:cover">
+            </a>
+            <div class="card-body">
+              <div class="right">
+                <a href="#" class="badge bg-100 text-900">Fundamentos do Design</a>
+                <a href="#" class="hover-underline">
+                  <h5 class="fw-bold text-900">Hierarquia tipografica: organizar o olhar antes de qualquer palavra</h5>
+                </a>
+                <p class="text-500" style="font-size:14px;line-height:1.7">O leitor nao le — ele escaneia. Entender como a hierarquia visual guia a percepcao e a base de qualquer projeto editorial bem resolvido.</p>
+                <div class="d-flex align-items-center gap-2 text-500" style="font-size:13px">
+                  <img src="assets/imgs/other/img-other-1.png" alt="Ivana" style="width:28px;height:28px;border-radius:50%;object-fit:cover">
+                  <span class="text-700 fw-medium">Ivana dos Santos</span>
+                  <span>·</span>
+                  <span>24 fev 2026</span>
+                  <span>·</span>
+                  <span>7 min</span>
+                </div>
+              </div>
+              <a href="#" class="book-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 2: card-3 -->
+        <div class="mb-4" data-aos="fade-up" data-aos-delay="50" data-testid="post-2">
+          <article class="article card-3 d-flex">
+            <a href="#" class="card-img-top">
+              <img src="assets/imgs/page/img-2.png" alt="Temperatura de cor" style="width:100%;height:100%;object-fit:cover">
+            </a>
+            <div class="card-body">
+              <div>
+                <a href="#" class="badge bg-100 text-900">Teoria da Cor</a>
+                <a href="#" class="hover-underline d-block mt-2">
+                  <h6 class="fw-bold text-900">O vermelho nao e universal: cor e contexto cultural</h6>
+                </a>
+                <p class="text-500 mt-2" style="font-size:14px">Cores carregam significados construidos culturalmente. Ver a paleta como linguagem muda tudo no processo.</p>
+                <div class="bottom">
+                  <span class="comment">17 fev 2026</span>
+                  <span class="readers">5 min</span>
+                </div>
+              </div>
+              <a href="#" class="book-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 3: card-3 -->
+        <div class="mb-4" data-aos="fade-up" data-aos-delay="75" data-testid="post-3">
+          <article class="article card-3 d-flex">
+            <a href="#" class="card-img-top">
+              <img src="assets/imgs/page/img-3.png" alt="Grid editorial" style="width:100%;height:100%;object-fit:cover">
+            </a>
+            <div class="card-body">
+              <div>
+                <a href="#" class="badge bg-100 text-900">Composicao</a>
+                <a href="#" class="hover-underline d-block mt-2">
+                  <h6 class="fw-bold text-900">Grid editorial: a estrutura invisivel que torna tudo coerente</h6>
+                </a>
+                <p class="text-500 mt-2" style="font-size:14px">O grid nao e prisao — e sistema de liberdade controlada. Revisitar os principios classicos da diagramacao.</p>
+                <div class="bottom">
+                  <span class="comment">10 fev 2026</span>
+                  <span class="readers">6 min</span>
+                </div>
+              </div>
+              <a href="#" class="book-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 4: card-3 -->
+        <div class="mb-4" data-aos="fade-up" data-testid="post-4">
+          <article class="article card-3 d-flex">
+            <a href="#" class="card-img-top">
+              <img src="assets/imgs/page/img-4.png" alt="Identidade Visual" style="width:100%;height:100%;object-fit:cover">
+            </a>
+            <div class="card-body">
+              <div>
+                <a href="#" class="badge bg-100 text-900">Identidade Visual</a>
+                <a href="#" class="hover-underline d-block mt-2">
+                  <h6 class="fw-bold text-900">Quando o logotipo envelhece: sobre marcas e o tempo</h6>
+                </a>
+                <p class="text-500 mt-2" style="font-size:14px">Analisar rebrands famosos para entender os limites entre atualizacao e ruptura de identidade.</p>
+                <div class="bottom">
+                  <span class="comment">3 fev 2026</span>
+                  <span class="readers">8 min</span>
+                </div>
+              </div>
+              <a href="#" class="book-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Post 5: card-3 -->
+        <div class="mb-4" data-aos="fade-up" data-testid="post-5">
+          <article class="article card-3 d-flex">
+            <a href="#" class="card-img-top">
+              <img src="assets/imgs/page/img-5.png" alt="Ferramentas digitais" style="width:100%;height:100%;object-fit:cover">
+            </a>
+            <div class="card-body">
+              <div>
+                <a href="#" class="badge bg-100 text-900">Ferramentas</a>
+                <a href="#" class="hover-underline d-block mt-2">
+                  <h6 class="fw-bold text-900">Figma nao e o fim: ferramenta como extensao do processo</h6>
+                </a>
+                <p class="text-500 mt-2" style="font-size:14px">Saber onde apertar e diferente de saber o que fazer. O risco de confundir dominio de software com competencia.</p>
+                <div class="bottom">
+                  <span class="comment">27 jan 2026</span>
+                  <span class="readers">4 min</span>
+                </div>
+              </div>
+              <a href="#" class="book-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Paginacao -->
+        <ul class="pagination justify-content-center mt-4" data-testid="pagination">
+          <li class="pagination_item"><a href="#" class="btn btn-dark btn-sm" style="padding:10px 20px">←</a></li>
+          <li class="pagination_item current"><a href="#" class="btn btn-dark btn-sm" style="padding:10px 16px">1</a></li>
+          <li class="pagination_item"><a href="#" class="btn btn-sm bg-100 text-900" style="padding:10px 16px;border-radius:4px">2</a></li>
+          <li class="pagination_item"><a href="#" class="btn btn-sm bg-100 text-900" style="padding:10px 16px;border-radius:4px">3</a></li>
+          <li class="pagination_item"><a href="#" class="btn btn-dark btn-sm" style="padding:10px 20px">→</a></li>
+        </ul>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4">
+        <div style="position:sticky;top:84px">
+
+          <!-- Sobre o Grafo -->
+          <div class="section-title mb-4" data-testid="sidebar-heading-grafo">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Sobre o Grafo</h5>
+          </div>
+          <div class="mb-4 p-4" style="background:var(--tc-system-white);border:1px solid var(--tc-neutral-200);border-radius:16px">
+            <p class="text-500 mb-3" style="font-size:14px;line-height:1.7">
+              Grafo e o espaco de escrita de <strong class="text-900">Prof.ª Ivana dos Santos</strong> sobre design, educacao e cultura visual.
+            </p>
+            <a href="/sobre" class="btn btn-dark btn-sm" style="padding:8px 20px">Ver perfil</a>
+          </div>
+
+          <!-- Categorias -->
+          <div class="section-title mb-4" data-testid="sidebar-heading-categorias">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Categorias</h5>
+          </div>
+          <div class="mb-4 col-stack">
+            <a href="#" class="tag-item" data-testid="tag-fundamentos">
+              <img src="assets/imgs/template/icons/tag-icon-1.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Fundamentos do Design</span>
+              <span class="number">3</span>
+            </a>
+            <a href="#" class="tag-item" data-testid="tag-cor">
+              <img src="assets/imgs/template/icons/tag-icon-2.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Teoria da Cor</span>
+              <span class="number">2</span>
+            </a>
+            <a href="#" class="tag-item" data-testid="tag-identidade">
+              <img src="assets/imgs/template/icons/tag-icon-3.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Identidade Visual</span>
+              <span class="number">2</span>
+            </a>
+            <a href="#" class="tag-item" data-testid="tag-composicao">
+              <img src="assets/imgs/template/icons/tag-icon-4.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Composicao &amp; Gestalt</span>
+              <span class="number">3</span>
+            </a>
+            <a href="#" class="tag-item" data-testid="tag-editorial">
+              <img src="assets/imgs/template/icons/tag-icon-5.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Design Editorial</span>
+              <span class="number">4</span>
+            </a>
+            <a href="#" class="tag-item" data-testid="tag-ferramentas">
+              <img src="assets/imgs/template/icons/tag-icon-6.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Ferramentas Digitais</span>
+              <span class="number">2</span>
+            </a>
+            <a href="#" class="tag-item" data-testid="tag-educacao">
+              <img src="assets/imgs/template/icons/tag-icon-7.png" alt="" style="width:20px;height:20px">
+              <span style="flex:1" class="text-900 fw-medium">Educacao e Pratica</span>
+              <span class="number">1</span>
+            </a>
+          </div>
+
+          <!-- Posts recentes -->
+          <div class="section-title mb-4" data-testid="sidebar-heading-recentes">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2L8 0Z"/></svg>
+            <h5 class="fw-bold ms-2">Posts recentes</h5>
+          </div>
+          <div class="col-stack">
+            <article class="article card-6" data-testid="recent-post-1">
+              <a href="#" class="thumbnail">
+                <img src="assets/imgs/page/img-8.png" alt="Hierarquia tipografica">
+              </a>
+              <div class="card-body">
+                <a href="#" class="badge bg-100 text-900" style="font-size:11px">Fundamentos</a>
+                <h6 class="text-900" style="font-size:13px;margin:0">
+                  <a href="#" class="text-900" style="text-decoration:none">Hierarquia tipografica</a>
+                </h6>
+                <span class="comment">24 fev 2026</span>
+              </div>
+            </article>
+            <article class="article card-6" data-testid="recent-post-2">
+              <a href="#" class="thumbnail">
+                <img src="assets/imgs/page/img-9.png" alt="O vermelho nao e universal">
+              </a>
+              <div class="card-body">
+                <a href="#" class="badge bg-100 text-900" style="font-size:11px">Teoria da Cor</a>
+                <h6 class="text-900" style="font-size:13px;margin:0">
+                  <a href="#" class="text-900" style="text-decoration:none">O vermelho nao e universal</a>
+                </h6>
+                <span class="comment">17 fev 2026</span>
+              </div>
+            </article>
+            <article class="article card-6" data-testid="recent-post-3">
+              <a href="#" class="thumbnail">
+                <img src="assets/imgs/page/img-10.png" alt="Grid editorial">
+              </a>
+              <div class="card-body">
+                <a href="#" class="badge bg-100 text-900" style="font-size:11px">Composicao</a>
+                <h6 class="text-900" style="font-size:13px;margin:0">
+                  <a href="#" class="text-900" style="text-decoration:none">Grid editorial</a>
+                </h6>
+                <span class="comment">10 fev 2026</span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-900" style="padding:40px 0 24px">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 mb-4 mb-lg-0">
+        <div class="fw-extra-bold fs-5 text-white mb-2">Grafo.</div>
+        <p class="text-400" style="font-size:14px;line-height:1.7;margin:0 0 16px">
+          Blog de design e cultura visual.<br>Prof.ª Ivana dos Santos · IFRN Campus Natal Centro Historico.
+        </p>
+        <a href="https://lattes.cnpq.br/" target="_blank" class="btn btn-sm"
+           style="border:1px solid var(--tc-neutral-600);color:var(--tc-neutral-400);padding:8px 20px;border-radius:8px;font-size:13px">
+          Curriculo Lattes
+        </a>
+      </div>
+      <div class="col-lg-3 col-6 mb-4 mb-lg-0">
+        <p class="text-600" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px">Navegacao</p>
+        <ul class="footer-nav">
+          <li><a href="/blog" class="text-400" style="text-decoration:none;font-size:14px">Blog Grafo</a></li>
+          <li><a href="/sobre" class="text-400" style="text-decoration:none;font-size:14px">Sobre a Professora</a></li>
+          <li><a href="/" class="text-400" style="text-decoration:none;font-size:14px">Site da Disciplina</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-6">
+        <p class="text-600" style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px">Acesso</p>
+        <ul class="footer-nav">
+          <li><a href="https://classroom.google.com" target="_blank" class="text-400" style="text-decoration:none;font-size:14px">Google Classroom</a></li>
+          <li><a href="https://suap.ifrn.edu.br" target="_blank" class="text-400" style="text-decoration:none;font-size:14px">SUAP IFRN</a></li>
+          <li><a href="/admin" class="text-400" style="text-decoration:none;font-size:14px">Painel Docente</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr style="border-color:var(--tc-neutral-700);margin:24px 0 20px">
+    <div class="d-flex justify-content-between flex-wrap gap-2 text-600" style="font-size:12px">
+      <span>2026 Prof.ª Ivana dos Santos · IFRN</span>
+      <span>Design Grafico e Multimidia · 2026.1</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/vendors/jquery-3.7.1.min.js"></script>
+<script src="assets/js/vendors/swiper-bundle.min.js"></script>
+<script src="assets/js/vendors/aos.js"></script>
+<script src="assets/js/main.js"></script>
+<script>AOS.init({ duration: 400, once: true });</script>
+</body>
+</html>

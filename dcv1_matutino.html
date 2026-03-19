@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCV I 2026.1 — 1º Multimídia Matutino</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;font-size:13px;color:#1a1a1a;background:#f5f5f3;padding:0.75rem}
+.card{background:#fff;border-radius:12px;border:0.5px solid #ddd;overflow:hidden;max-width:900px;margin:0 auto}
+.header{padding:1rem 1rem 0.75rem;border-bottom:3px solid #2d6e2d}
+.disc{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#2d6e2d;margin-bottom:4px}
+.title{font-size:clamp(13px,3vw,15px);font-weight:500;line-height:1.3;margin-bottom:3px}
+.sub{font-size:clamp(10px,2.5vw,11px);color:#666;line-height:1.5}
+.pilares-note{margin:0.75rem 1rem 0;padding:10px 14px;background:#eef6ee;border-radius:10px;border:0.5px solid #b8d9b8;font-size:11px;color:#2d6e2d;line-height:1.7}
+.pilares-note strong{font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;padding:0.75rem 1rem}
+.stat{background:#f5f5f3;border-radius:8px;padding:6px 10px;font-size:10px;color:#666;line-height:1.3}
+.stat b{display:block;font-size:14px;font-weight:500;color:#1a1a1a}
+.cycle-note{margin:0 1rem 0.6rem;padding:9px 14px;background:#f0f6ff;border-radius:10px;border:0.5px solid #c8dff5;font-size:11px;color:#185fa5;line-height:1.6}
+.legend{display:flex;gap:8px;padding:0 1rem 0.5rem;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:4px;font-size:10px;color:#666}
+.dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.filter-row{display:flex;gap:8px;padding:0 1rem 0.5rem;align-items:center;flex-wrap:wrap}
+.filter-row span{font-size:11px;color:#666}
+select{font-size:11px;padding:4px 8px;border-radius:8px;border:0.5px solid #ccc;background:#fff;color:#1a1a1a}
+.tbl-wrap{overflow-x:auto;padding:0 1rem 1rem}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:500;color:#666;text-align:left;padding:6px 8px;border-bottom:0.5px solid #ccc;white-space:nowrap}
+td{font-size:12px;padding:7px 8px;border-bottom:0.5px solid #eee;vertical-align:top;line-height:1.45}
+tr.data-row:hover td{background:#fafafa}
+.tipo{display:inline-block;font-size:9px;font-weight:500;padding:2px 7px;border-radius:8px;white-space:nowrap}
+.tipo-t{background:#eef6ee;color:#2d6e2d}
+.tipo-fl{background:#faeeda;color:#854f0b}
+.tipo-pe{background:#fcebeb;color:#a32d2d}
+.tipo-sab{background:#faeeda;color:#854f0b}
+.av{font-size:10px;display:inline-block;padding:3px 7px;border-radius:8px;font-weight:500}
+.av-fl{background:#faeeda;color:#854f0b}
+.av-pe{background:#fcebeb;color:#a32d2d}
+.badge{font-size:9px;display:inline-block;padding:1px 5px;border-radius:6px;font-weight:500;vertical-align:middle;white-space:nowrap;margin-left:3px}
+.b-e1{background:#eef6ee;color:#2d6e2d}.b-e2{background:#e8f2fd;color:#185fa5}
+.b-p1{background:#eef6ee;color:#2d6e2d}.b-p2{background:#eeedfe;color:#3c3489}.b-p3{background:#faeeda;color:#633806}
+.b-sab{background:#faeeda;color:#854f0b}
+.aula-ref{font-size:10px;color:#bbb;display:block;margin-top:2px}
+.etapa-row td{font-size:10px;font-weight:500;text-align:center;padding:5px;color:#2d6e2d;background:#eef6ee;border-bottom:0.5px solid #b8d9b8;letter-spacing:.4px}
+.ferio-row td{font-size:11px;padding:4px 8px;color:#999;background:#fff8f8;border-bottom:0.5px solid #f5d0d0}
+@media(max-width:580px){
+  body{padding:0.4rem}
+  .pilares-note,.cycle-note{margin-left:0.5rem;margin-right:0.5rem}
+  .tbl-wrap{padding:0 0.5rem 0.75rem}
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr.data-row{background:#fff;border:0.5px solid #e8e8e8;border-radius:10px;margin-bottom:8px;padding:9px 12px}
+  td{padding:0;border:none}
+  .etapa-row td{font-size:10px;font-weight:500;text-align:center;padding:5px;color:#2d6e2d;background:#eef6ee;border-radius:6px;margin-bottom:6px}
+  .ferio-row td{font-size:11px;padding:4px 8px;color:#999;background:#fff8f8;border-radius:6px;margin-bottom:6px;border:0.5px solid #f5d0d0}
+}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="header">
+  <div class="disc">Design e Comunicação Visual I · TIN.1247 · 30h / 40 Aulas · 2026.1</div>
+  <div class="title">1º Multimídia Matutino — 1_Mult_M</div>
+  <div class="sub">40 alunos &middot; Diário SUAP 155159 &middot; Terças-feiras · 10h30–12h00 &middot; Prof.ª Ivana Lima &middot; IFRN Campus Natal Centro Histórico</div>
+</div>
+<div class="pilares-note">
+  <strong>Foco 2026.1 — três pilares:</strong>
+  <span class="badge b-p1">P1</span> O que é Design Gráfico e Comunicação Visual &nbsp;·&nbsp;
+  <span class="badge b-p2">P2</span> Linguagem e Sintaxe Visual &nbsp;·&nbsp;
+  <span class="badge b-p3">P3</span> História do Design e Análise de Cartazes<br>
+  <em style="font-size:10px;color:#3d6e3d">Processo de design, criatividade e produção digital serão desenvolvidos no semestre 2026.2.</em>
+</div>
+<div class="stats" id="statsBox"></div>
+<div class="cycle-note">
+  <strong>Ciclo bissemanal:</strong> Semana A &mdash; Teoria (aula expositiva + material distribuído) &rarr; Semana B &mdash; Avaliação (Ficha de Leitura com 1 semana de estudo). Uma Prova de Etapa ao fim de cada etapa.
+</div>
+<div class="legend">
+  <div class="leg"><div class="dot" style="background:#2d6e2d"></div> Teoria (Semana A)</div>
+  <div class="leg"><div class="dot" style="background:#ba7517"></div> Ficha de Leitura (Semana B)</div>
+  <div class="leg"><div class="dot" style="background:#a32d2d"></div> Prova de Etapa</div>
+  <div class="leg"><div class="dot" style="background:#fac775"></div> Sábado letivo</div>
+</div>
+<div class="filter-row">
+  <span>Filtrar:</span>
+  <select onchange="filterEtapa(this.value)">
+    <option value="">Todas as etapas</option>
+    <option value="1">Etapa 1</option>
+    <option value="2">Etapa 2</option>
+  </select>
+  <select onchange="filterPilar(this.value)">
+    <option value="">Todos os pilares</option>
+    <option value="p1">P1 — Design Gráfico</option>
+    <option value="p2">P2 — Linguagem Visual</option>
+    <option value="p3">P3 — História do Design</option>
+  </select>
+</div>
+<div class="tbl-wrap">
+<table><thead><tr><th>Aulas</th><th>Data</th><th>Tipo</th><th>Conteúdo / Atividade</th><th>Avaliação</th></tr></thead>
+<tbody id="tbody"></tbody></table>
+</div>
+</div>
+<script>
+const DATA=[
+  {sep:'ETAPA 1 — 12/03 a 18/05/2026'},
+  {a:'A01–02',d:'17/03 Ter',type:'T',e:1,p:'p1',content:'<b>T1 — Apresentação da disciplina</b> · O que é Design Gráfico? · O que é Comunicação Visual? · Campo, função e esfera de atuação do designer · Contrato didático'},
+  {a:'A03–04',d:'24/03 Ter',type:'FL',e:1,p:'p1',num:'FL 1',content:'<b>Ficha de Leitura 1 — Design e Comunicação Visual</b> · 10 questões objetivas · 50 pts',av:'av-fl',avt:'FL 1 — 50pts'},
+  {a:'A05–06',d:'31/03 Ter',type:'T',e:1,p:'p1',content:'<b>T2 — Design ≠ Arte</b> · Distinções, fronteiras e convergências · O papel social do designer gráfico na sociedade · Comunicação, estética e função'},
+  {a:'A07–08',d:'07/04 Ter',type:'FL',e:1,p:'p1',num:'FL 2',content:'<b>Ficha de Leitura 2 — Design e Arte</b> · 10 questões objetivas · 50 pts',av:'av-fl',avt:'FL 2 — 50pts'},
+  {a:'A09–10',d:'14/04 Ter',type:'T',e:1,p:'p2',content:'<b>T3 — Linguagem visual</b> · Signo, mensagem e código visual · Denotação e conotação · Como uma imagem comunica sentido · Leitura de imagens: exercício prático'},
+  {a:'A11–12',d:'Sáb ★',type:'FL',e:1,p:'p2',sab:true,num:'FL 3',content:'<b>Ficha de Leitura 3 — Linguagem Visual</b> · 10 questões objetivas · 50 pts · <em>Sábado letivo: reposição de 21/04 (Tiradentes)</em>',av:'av-fl',avt:'FL 3 — 50pts'},
+  {a:'A13–14',d:'28/04 Ter',type:'T',e:1,p:'p2',content:'<b>T4 — Sintaxe visual: ponto, linha e plano</b> · Composição, equilíbrio e cor como elementos da linguagem gráfica · Análise de peças com foco nos elementos'},
+  {a:'A15–16',d:'05/05 Ter',type:'PE',e:1,p:'p2',num:'PE 1',content:'<b>Prova de Etapa 1 — T1 a T4</b> · Conteúdo: Design Gráfico, Comunicação Visual, Linguagem Visual e Sintaxe Visual · 10 questões objetivas',av:'av-pe',avt:'PE 1 — 100pts'},
+  {a:'A17–18',d:'12/05 Ter',type:'T',e:1,p:'p2',content:'<b>T5 — Percepção visual e Gestalt</b> · Proximidade, semelhança, continuidade · Fechamento e pregnância · Figura-fundo · Aplicação à leitura de peças gráficas'},
+  {sep:'ETAPA 2 — 19/05 a 20/07/2026'},
+  {a:'A19–20',d:'19/05 Ter',type:'FL',e:2,p:'p2',num:'FL 4',content:'<b>Ficha de Leitura 4 — Percepção e Gestalt</b> · 10 questões objetivas · 50 pts',av:'av-fl',avt:'FL 4 — 50pts'},
+  {a:'A21–22',d:'26/05 Ter',type:'T',e:2,p:'p3',content:'<b>T6 — Origens do Design Gráfico</b> · Arts &amp; Crafts e Art Nouveau · Ornamento, natureza e cartaz · Análise de cartazes do período · Contexto histórico e sociocultural'},
+  {a:'A23–24',d:'02/06 Ter',type:'FL',e:2,p:'p3',num:'FL 5',content:'<b>Ficha de Leitura 5 — Art Nouveau</b> · 10 questões objetivas · 50 pts',av:'av-fl',avt:'FL 5 — 50pts'},
+  {a:'A25–26',d:'09/06 Ter',type:'T',e:2,p:'p3',content:'<b>T7 — Vanguardas históricas</b> · Art Déco, Construtivismo, De Stijl · Forma, geometria e ideologia · Leitura e análise de cartazes representativos de cada movimento'},
+  {a:'A27–28',d:'16/06 Ter',type:'FL',e:2,p:'p3',num:'FL 6',content:'<b>Ficha de Leitura 6 — Vanguardas Históricas</b> · 10 questões objetivas · 50 pts',av:'av-fl',avt:'FL 6 — 50pts'},
+  {a:'A29–30',d:'23/06 Ter',type:'T',e:2,p:'p3',content:'<b>T8 — Modernismo e Bauhaus</b> · Princípios, legados e escola · Forma segue a função · Análise de cartazes e peças da escola Bauhaus · Influências contemporâneas'},
+  {a:'A31–32',d:'30/06 Ter',type:'FL',e:2,p:'p3',num:'FL 7',content:'<b>Ficha de Leitura 7 — Bauhaus e Modernismo</b> · 10 questões objetivas · 50 pts',av:'av-fl',avt:'FL 7 — 50pts'},
+  {a:'A33–34',d:'07/07 Ter',type:'T',e:2,p:'p3',content:'<b>T9 — Design brasileiro</b> · Contexto histórico e identidade visual · Design e sociedade brasileira · Análise de cartazes nacionais'},
+  {a:'A35–36',d:'14/07 Ter',type:'FL',e:2,p:'p3',num:'FL 8',content:'<b>Ficha de Leitura 8 — Design Brasileiro</b> · 10 questões objetivas · 50 pts',av:'av-fl',avt:'FL 8 — 50pts'},
+  {a:'A37–38',d:'21/07 Ter',type:'T',e:2,p:'p3',content:'<b>T10 — Síntese do semestre</b> · Leitura integrada: estilo + mensagem + contexto sociocultural · Revisão e autoavaliação · Perspectivas para 2026.2 · <em>Confirme com a professora se T10 será mantida ou antecipada (início das Provas Finais 21/07)</em>'},
+  {a:'A39–40',d:'a definir',type:'PE',e:2,p:'p3',num:'PE 2',content:'<b>Prova de Etapa 2 — T5 a T10</b> · Conteúdo: Gestalt, Origens do Design, Vanguardas, Bauhaus, Design Brasileiro e Síntese · 10 questões · Devolutiva e encerramento',av:'av-pe',avt:'PE 2 — 100pts'},
+];
+let etapaF='',pilarF='';
+const pMap={p1:'P1',p2:'P2',p3:'P3'};
+const pCls={p1:'b-p1',p2:'b-p2',p3:'b-p3'};
+const eCls={1:'b-e1',2:'b-e2'};
+function render(){
+  const tb=document.getElementById('tbody');
+  tb.innerHTML='';
+  const mob=window.innerWidth<=580;
+  DATA.forEach(r=>{
+    if(r.sep){
+      if(etapaF)return;
+      const tr=document.createElement('tr');tr.className='etapa-row';
+      tr.innerHTML='<td colspan="5">'+r.sep+'</td>';tb.appendChild(tr);return;
+    }
+    if(etapaF&&r.e!=parseInt(etapaF))return;
+    if(pilarF&&r.p!==pilarF)return;
+    const tCls={T:'tipo-t',FL:'tipo-fl',PE:'tipo-pe'}[r.type]||'tipo-t';
+    const tLab={T:'Teoria',FL:'Ficha',PE:'Prova'}[r.type]||r.type;
+    const sabBadge=r.sab?'<span class="badge b-sab">Sáb. letivo</span>':'';
+    const avHTML=r.av?'<span class="av '+r.av+'">'+r.avt+'</span>':'<span style="color:#ccc;font-size:11px">—</span>';
+    const tr=document.createElement('tr');tr.className='data-row';
+    if(mob){
+      tr.innerHTML='<td>'+
+        '<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap">'+
+          '<span class="tipo '+tCls+'">'+tLab+'</span>'+
+          '<span style="font-weight:500;font-size:11px">'+r.d+'</span>'+sabBadge+
+          '<span class="badge '+pCls[r.p]+'">'+pMap[r.p]+'</span>'+
+          '<span class="badge '+(eCls[r.e]||'b-e1')+'">E'+r.e+'</span>'+
+        '</div>'+
+        '<div style="font-size:10px;color:#bbb;margin-bottom:4px">'+r.a+'</div>'+
+        '<div style="font-size:12px;line-height:1.5;margin-bottom:5px">'+r.content+'</div>'+
+        avHTML+'</td>';
+    }else{
+      tr.innerHTML=
+        '<td><span class="tipo '+tCls+'">'+tLab+'</span><span class="aula-ref">'+r.a+'</span></td>'+
+        '<td style="font-weight:500;white-space:nowrap">'+r.d+sabBadge+'</td>'+
+        '<td><span class="badge '+pCls[r.p]+'">'+pMap[r.p]+'</span> <span class="badge '+(eCls[r.e]||'b-e1')+'">E'+r.e+'</span></td>'+
+        '<td>'+r.content+'</td>'+
+        '<td>'+avHTML+'</td>';
+    }
+    tb.appendChild(tr);
+  });
+  updateStats();
+}
+function updateStats(){
+  const rows=DATA.filter(r=>r.a);
+  document.getElementById('statsBox').innerHTML=
+    '<div class="stat"><b>'+rows.length+'</b>encontros</div>'+
+    '<div class="stat"><b>'+(rows.length*2)+'</b>aulas</div>'+
+    '<div class="stat"><b>'+rows.filter(r=>r.type==='T').length+'</b>Teorias</div>'+
+    '<div class="stat"><b>'+rows.filter(r=>r.type==='FL').length+'</b>Fichas de Leitura</div>'+
+    '<div class="stat"><b>'+rows.filter(r=>r.type==='PE').length+'</b>Provas de Etapa</div>'+
+    '<div class="stat"><b>'+rows.filter(r=>r.sab).length+'</b>Sáb. letivo</div>';
+}
+function filterEtapa(v){etapaF=v;render()}
+function filterPilar(v){pilarF=v;render()}
+window.addEventListener('resize',()=>render());
+render();
+</script>
+</body>
+</html>
